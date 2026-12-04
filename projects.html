@@ -19,22 +19,50 @@ description: "Research infrastructure and tools built by Yuyeol Choi."
       {% for project in site.data.projects %}
         {% assign source = project.source | default: "" %}
         {% assign image = project.image | default: "" %}
-        <article class="project{% if image != "" %} has-image{% endif %}" id="{{ project.id }}">
+        {% assign diagram = project.diagram | default: "" %}
+        {% if image != "" %}
+        <article class="project has-image" id="{{ project.id }}">
+          <div class="project-main">
+            <p class="project-kicker">
+              <span>{{ project.type }}</span>
+              {% if project.status != "" %}<span class="tag">{{ project.status }}</span>{% endif %}
+            </p>
+            <h2>{{ project.title }}</h2>
+            <div class="project-rule" aria-hidden="true"></div>
+            <p class="lead">{{ project.summary }}</p>
+            {% for paragraph in project.body %}
+              <p>{{ paragraph }}</p>
+            {% endfor %}
+            {% if source != "" %}<p class="project-source"><a href="{{ source }}" target="_blank" rel="noopener">{{ source | remove: "https://" }}</a></p>{% endif %}
+          </div>
+          <figure class="project-figure">
+            <img src="{{ image | relative_url }}" alt="{{ project.image_alt }}" loading="lazy" width="720" height="720">
+            {% if project.caption != "" %}<figcaption>{{ project.caption }}</figcaption>{% endif %}
+          </figure>
+          {% if diagram != "" %}
+            <figure class="project-figure project-diagram project-diagram-wide">
+              <h3 class="project-diagram-title">{{ project.diagram_title | default: "System architecture and stack" }}</h3>
+              {% include {{ diagram }} %}
+              {% if project.diagram_caption and project.diagram_caption != "" %}<figcaption>{{ project.diagram_caption }}</figcaption>{% endif %}
+            </figure>
+          {% endif %}
+        </article>
+        {% else %}
+        <article class="project" id="{{ project.id }}">
           <div class="project-head">
             <h2>{{ project.title }}</h2>
-            <dl class="facts project-facts">
-              <div><dt>Type</dt><dd>{{ project.type }}</dd></div>
-              {% if project.stack.size > 0 %}<div><dt>Stack</dt><dd>{{ project.stack | join: ", " }}</dd></div>{% endif %}
-              {% if project.status != "" %}<div><dt>Status</dt><dd>{{ project.status }}</dd></div>{% endif %}
-              {% if source != "" %}<div><dt>Source</dt><dd><a href="{{ source }}" target="_blank" rel="noopener">{{ source | remove: "https://" }}</a></dd></div>{% endif %}
-            </dl>
+            <p class="project-meta">
+              <span>{{ project.type }}</span>
+              {% if project.status != "" %}<span>{{ project.status }}</span>{% endif %}
+              {% if project.stack.size > 0 %}<span>{{ project.stack | join: ", " }}</span>{% endif %}
+              {% if source != "" %}<span><a href="{{ source }}" target="_blank" rel="noopener">{{ source | remove: "https://" }}</a></span>{% endif %}
+            </p>
           </div>
           <div class="project-body">
             <p class="lead">{{ project.summary }}</p>
             {% for paragraph in project.body %}
               <p>{{ paragraph }}</p>
             {% endfor %}
-            {% assign diagram = project.diagram | default: "" %}
             {% if diagram != "" %}
               <figure class="project-figure project-diagram">
                 {% include {{ diagram }} %}
@@ -42,13 +70,8 @@ description: "Research infrastructure and tools built by Yuyeol Choi."
               </figure>
             {% endif %}
           </div>
-          {% if image != "" %}
-            <figure class="project-figure">
-              <img src="{{ image | relative_url }}" alt="{{ project.image_alt }}" loading="lazy" width="720" height="720">
-              {% if project.caption != "" %}<figcaption>{{ project.caption }}</figcaption>{% endif %}
-            </figure>
-          {% endif %}
         </article>
+        {% endif %}
       {% endfor %}
     </div>
   </div>

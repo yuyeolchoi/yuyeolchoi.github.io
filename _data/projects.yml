@@ -25,6 +25,9 @@
   status: "In daily use"
   source: ""
   summary: "A Linux compute server assembled from second-hand computers and workstation parts, which runs my DFT production calculations."
+  diagram: "diagrams/compute-server.html"
+  diagram_wide: true
+  diagram_caption: "How a job travels: from a laptop over Tailscale into Slurm, which places it on the node whose role fits; the NAS holds what the nodes read and write."
   body:
     - "I assembled the machine myself from used computers and workstation-class components, installed the operating system, and set up Slurm job scheduling with an environment-module software stack so that ORCA, Quantum ESPRESSO, SIESTA and xTB can be loaded per job. Secure remote access runs over Tailscale."
     - "The server is not a one-off build: I keep it running and adjust it as the calculations demand, which is where most of the practical knowledge of running research computing on a small budget has come from."
