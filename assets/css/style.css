@@ -292,6 +292,7 @@ small, .meta, figcaption, th, label { font-size: var(--text-md); font-weight: 50
 .tier-boxes { display: grid; grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr)); gap: var(--space-xs); margin: 0; padding: 0; list-style: none; }
 .tier-boxes li { padding: var(--space-xs) var(--space-md); border: var(--rule-hair) solid var(--color-rule-2); background: var(--color-sheet); font-size: var(--text-md); line-height: 1.4; color: var(--color-ink); }
 .tier-boxes li span { display: block; margin-top: var(--space-3xs); color: var(--color-muted); font-size: var(--text-sm); }
+@media (max-width: 60rem) { .tier + .tier .tier-label { padding-top: var(--space-xs); } }
 .project-diagram-wide { grid-column: 1 / -1; margin-top: var(--space-lg); padding-top: var(--space-lg); border-top: var(--rule-hair) solid var(--color-rule); }
 @media (min-width: 60rem) {
   .stack-horizontal { grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: var(--space-2xl); align-items: start; }
