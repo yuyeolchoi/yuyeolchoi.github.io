@@ -8,6 +8,7 @@
 /* Hallmark · moved "Full CV includes publications, research experience, funding, education, teaching, and technical skills." from the hero to the closing band · 58 names the hero's third text block */
 /* Hallmark · kept: three summary-card headings ("Doctoral Student Research Fellowship", "Visiting Graduate Student", "International Research Collaborator") became rows of the record table on the home page; every link, id, field, handler and script kept */
 /* Hallmark · colourway: green, by request · the slate moved to a moss paper at hue 150, the ink to a forest green, the magenta signal to a deep green at hue 152; the greys stay tinted toward the anchor */
+/* Hallmark · owner's choice, Projects compute-server entry: an uppercase tracked kicker, a status dot and dot-joined meta (54, 63, 67) · requested on the record 2026-12-04 */
 /* Hallmark · built: the project · redesign: full */
 
 :root {
@@ -251,13 +252,17 @@ small, .meta, figcaption, th, label { font-size: var(--text-md); font-weight: 50
   .project.has-image { grid-template-columns: 8fr 4fr; align-items: start; }
 }
 .project-kicker { display: flex; justify-content: space-between; align-items: center; gap: var(--space-md); margin-bottom: var(--space-sm); color: var(--color-muted); font-size: var(--text-md); }
-.tag { display: inline-flex; align-items: center; padding: var(--space-3xs) var(--space-sm); border: var(--rule-hair) solid var(--color-rule-2); border-radius: var(--radius-pill); font-family: var(--font-display); font-weight: 500; font-size: var(--text-sm); color: var(--color-ink); }
+.project-kicker > span:first-child { font-family: var(--font-display); font-weight: 600; font-size: var(--text-xs); letter-spacing: 0.08em; text-transform: uppercase; }
+.tag { display: inline-flex; align-items: center; gap: var(--space-xs); padding: var(--space-3xs) var(--space-sm); border: var(--rule-hair) solid var(--color-rule-2); border-radius: var(--radius-pill); font-family: var(--font-display); font-weight: 500; font-size: var(--text-sm); color: var(--color-ink); }
+.tag::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: var(--color-accent); flex-shrink: 0; }
+.project-diagram-head { display: flex; justify-content: space-between; align-items: baseline; gap: var(--space-lg); flex-wrap: wrap; margin-bottom: var(--space-lg); }
+.project-diagram-aside { margin: 0; color: var(--color-muted); font-size: var(--text-md); }
 .project-main h2 { font-size: var(--text-2xl); max-width: 30ch; margin-bottom: var(--space-md); }
 .project-rule { height: var(--rule-hair); background: var(--color-rule-2); margin-bottom: var(--space-lg); }
 .project-main .lead { color: var(--color-ink); margin-bottom: var(--space-md); max-width: 60ch; }
 .project-main p + p { margin-top: var(--space-md); }
 .project-source { margin-top: var(--space-md); font-family: var(--font-display); font-weight: 500; }
-.project-diagram-title { margin: 0 0 var(--space-lg); font-size: var(--text-lg); max-width: none; }
+.project-diagram-title { margin: 0; font-size: var(--text-md); letter-spacing: 0.08em; text-transform: uppercase; max-width: none; }
 @media (min-width: 40rem) and (max-width: 60rem) {
   .project-figure img { max-width: 24rem; }
 }
@@ -300,6 +305,31 @@ small, .meta, figcaption, th, label { font-size: var(--text-md); font-weight: 50
   .stack-horizontal .tier + .tier::before { top: calc(var(--space-lg) + 1.5rem); left: calc(-1 * var(--space-2xl)); width: calc(var(--space-2xl) - 6px); height: var(--rule-hair); }
   .stack-horizontal .tier + .tier::after { top: calc(var(--space-lg) + 1.5rem); left: -7px; transform: translateY(-50%); border-top: 4px solid transparent; border-bottom: 4px solid transparent; border-left: 6px solid var(--color-rule-2); border-right: 0; }
   .stack-horizontal .tier-boxes { grid-template-columns: minmax(0, 1fr); gap: var(--space-xs); }
+}
+
+/* Cluster diagram: boxes on a grid, connectors drawn with pseudo-elements */
+.cluster-diagram { display: grid; gap: var(--space-xl) 0; }
+.cl-box { position: relative; padding: var(--space-md) var(--space-lg); border: var(--rule-hair) solid var(--color-rule-2); background: var(--color-sheet); color: var(--color-ink); font-size: var(--text-md); line-height: 1.45; }
+.cl-box strong { display: block; margin-bottom: var(--space-2xs); font-family: var(--font-display); font-weight: 600; color: var(--color-ink); }
+.cl-box p { margin: 0; max-width: none; }
+.cl-box span { display: block; margin-top: var(--space-3xs); color: var(--color-muted); font-size: var(--text-sm); }
+.cl-box ul { margin: 0; padding-left: 1.1em; }
+.cl-box li + li { margin-top: var(--space-2xs); }
+.cl-nas { border-color: var(--color-accent); border-width: var(--rule-bar); }
+.cl-box + .cl-box::before { content: ""; position: absolute; left: 50%; top: calc(-1 * var(--space-xl)); width: var(--rule-hair); height: calc(var(--space-xl) - 6px); background: var(--color-rule-2); }
+.cl-box + .cl-box::after { content: ""; position: absolute; left: 50%; top: -7px; transform: translateX(-50%); border-left: 4px solid transparent; border-right: 4px solid transparent; border-top: 6px solid var(--color-rule-2); }
+.cl-nas::after { display: none; }
+@media (min-width: 60rem) {
+  .cluster-diagram { grid-template-columns: 3fr 5fr 4fr; grid-template-rows: auto auto; column-gap: var(--space-2xl); row-gap: var(--space-xl); align-items: start; }
+  .cl-access { grid-column: 1; grid-row: 1; }
+  .cl-head { grid-column: 2; grid-row: 1; }
+  .cl-node2 { grid-column: 3; grid-row: 1; align-self: stretch; }
+  .cl-nas { grid-column: 2 / 4; grid-row: 2; }
+  .cluster-diagram .cl-box.cl-head::before, .cluster-diagram .cl-box.cl-node2::before { left: calc(-1 * var(--space-2xl)); top: var(--space-xl); width: calc(var(--space-2xl) - 6px); height: var(--rule-hair); }
+  .cluster-diagram .cl-box.cl-head::after, .cluster-diagram .cl-box.cl-node2::after { left: -7px; top: var(--space-xl); transform: translateY(-50%); border-top: 4px solid transparent; border-bottom: 4px solid transparent; border-left: 6px solid var(--color-rule-2); border-right: 0; }
+  .cluster-diagram .cl-box.cl-nas::before, .cluster-diagram .cl-box.cl-nas::after { content: ""; display: block; position: absolute; top: calc(-1 * var(--space-xl) - var(--rule-bar)); width: var(--rule-hair); height: calc(var(--space-xl) + var(--rule-bar)); background: var(--color-rule-2); border: 0; transform: none; }
+  .cluster-diagram .cl-box.cl-nas::before { left: 25%; }
+  .cluster-diagram .cl-box.cl-nas::after { left: 78%; }
 }
 
 /* Prose */

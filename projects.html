@@ -41,7 +41,10 @@ description: "Research infrastructure and tools built by Yuyeol Choi."
           </figure>
           {% if diagram != "" %}
             <figure class="project-figure project-diagram project-diagram-wide">
-              <h3 class="project-diagram-title">{{ project.diagram_title | default: "System architecture and stack" }}</h3>
+              <div class="project-diagram-head">
+                <h3 class="project-diagram-title">{{ project.diagram_title | default: "System architecture & stack" }}</h3>
+                {% if project.stack.size > 0 %}<p class="project-diagram-aside">{{ project.stack | join: " · " }}</p>{% endif %}
+              </div>
               {% include {{ diagram }} %}
               {% if project.diagram_caption and project.diagram_caption != "" %}<figcaption>{{ project.diagram_caption }}</figcaption>{% endif %}
             </figure>

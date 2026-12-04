@@ -1,28 +1,30 @@
 {% comment %}
-  Schematic of the research compute cluster, as plain HTML so it reflows on a
-  phone: three tiers (access, scheduling and software, nodes) joined by arrows.
-  No hardware figures by the owner's choice; the nodes are described by role.
+  Cluster schematic, as plain HTML boxes with CSS connectors so it reflows on a
+  phone. Structure from the owner: the head node and Node 1 are one machine,
+  Node 2 is a GPU-only node, and a dedicated NAS is shared by both nodes.
 {% endcomment %}
-<div class="stack-diagram stack-horizontal">
-  <section class="tier">
-    <h3 class="tier-label">Access</h3>
-    <ul class="tier-boxes">
-      <li>Laptop or workstation, anywhere<span>SSH over Tailscale</span></li>
+<div class="cluster-diagram" role="group" aria-label="Cluster layout: a laptop reaches the head node over Tailscale; the head node, which is also Node 1, runs Slurm and dispatches GPU jobs to Node 2; a dedicated NAS is mounted on both nodes.">
+  <div class="cl-box cl-access">
+    <strong>Access</strong>
+    <p>Laptop or workstation, anywhere</p>
+    <span>SSH over Tailscale</span>
+  </div>
+  <div class="cl-box cl-head">
+    <strong>Head node and Node 1, one machine</strong>
+    <ul>
+      <li>Slurm controller and login</li>
+      <li>Environment modules: ORCA, Quantum ESPRESSO, SIESTA, xTB, UMA (fairchem), MACE</li>
+      <li>Node 1 roles: local LLM, MLIP models, CPU calculations</li>
     </ul>
-  </section>
-  <section class="tier">
-    <h3 class="tier-label">Scheduling and software</h3>
-    <ul class="tier-boxes">
-      <li>Slurm<span>one queue for every job; cores, memory and GPU share requested per job</span></li>
-      <li>Environment modules<span>ORCA, Quantum ESPRESSO, SIESTA, xTB, UMA (fairchem), MACE, loaded per job</span></li>
-    </ul>
-  </section>
-  <section class="tier">
-    <h3 class="tier-label">Nodes and storage, assembled from used parts</h3>
-    <ul class="tier-boxes">
-      <li>Node 1<span>local LLM, MLIP models, CPU calculations</span></li>
-      <li>Node 2<span>GPU calculations</span></li>
-      <li>NAS<span>shared storage for inputs, results and backups</span></li>
-    </ul>
-  </section>
+  </div>
+  <div class="cl-box cl-node2">
+    <strong>Node 2, GPU only</strong>
+    <p>GPU calculations</p>
+    <span>jobs dispatched by Slurm from the head node</span>
+  </div>
+  <div class="cl-box cl-nas">
+    <strong>Dedicated NAS</strong>
+    <p>Shared storage mounted on both nodes</p>
+    <span>inputs, results and backups</span>
+  </div>
 </div>
