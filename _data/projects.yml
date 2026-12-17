@@ -28,9 +28,9 @@
     - "Tailscale"
   status: "In daily use"
   source: ""
-  summary: "A two-node Linux cluster assembled from second-hand computers and workstation parts. It runs my DFT and MLIP calculations and the local LLM tools I use for literature and writing."
+  summary: "A two-node Linux cluster that I assembled myself from second-hand computers and workstation parts. It runs my DFT and MLIP calculations and the local LLM tools I use for literature and writing."
   body:
-    - "I assembled the machines myself from used computers and workstation-class components, installed the operating systems, set up Slurm across both nodes with a dedicated NAS for shared storage, and secured remote access over Tailscale."
+    - "I installed the operating systems, set up Slurm across both nodes, added a dedicated NAS for backups and archives, and secured remote access over Tailscale."
     - "The cluster is not a one-off build: I keep it running and adjust it as the work demands, which is where most of the practical knowledge of running research computing on a small budget has come from. A telemetry dashboard, written with an AI coding assistant, shows load, temperatures, GPU memory, the Slurm queue and the state of every service."
   # TODO(owner): add a sentence on a concrete modification made during operation
   # (a GPU swap, a queue setting, a storage change) once confirmed.
@@ -38,7 +38,7 @@
   image_alt: "A machine under repair with its parts out: a two-fan liquid-cooler radiator in front, the graphics card and power supply behind it, resting on a second workstation server."
   caption: "2026, mid-repair after a hardware failure: the radiator, graphics card and power supply out on the bench. The workstation server underneath kept running."
   diagram: "diagrams/compute-server.html"
-  diagram_caption: "How work travels: from a laptop over Tailscale into the head node, where Slurm places calculations on the node whose role fits and the local LLM services answer directly; the NAS holds what both nodes read and write."
+  diagram_caption: "How work travels: from a laptop over Tailscale into the head node, where Slurm schedules calculations on either node and the local LLM services answer directly; both nodes back up to the NAS over Tailscale."
   # Two uses of the same hardware, shown side by side under the architecture diagram.
   tracks:
     - id: "calculations"
@@ -46,16 +46,16 @@
       stack: ["ORCA", "Quantum ESPRESSO", "SIESTA", "xTB", "UMA (fairchem)", "MACE"]
       body:
         - "Slurm queues DFT and MLIP jobs on both nodes, and an environment-module stack loads ORCA, Quantum ESPRESSO, SIESTA and xTB per job. Machine-learned interatomic potentials (UMA, MACE) screen structures on the GPU before DFT checks the energies."
-        - "Node 1 takes CPU calculations and MLIP runs; Node 2 is a GPU worker that Slurm sends jobs to from the head node."
+        - "Both nodes take CPU and GPU jobs from the same queue; Node 2 lends its idle time to retrieval tasks and yields to Slurm when a job arrives."
     - id: "local-llm"
       title: "Local LLM services"
       stack: ["Open WebUI", "Docling", "Ollama", "Qdrant"]
       body:
         - "A retrieval-augmented LLM on Node 1 searches my paper library and experiment notes and helps me draft manuscripts. Documents are parsed with Docling, embedded with bge-m3 through Ollama and indexed in Qdrant; a question in Open WebUI runs a hybrid search with a reranker, and a locally served LLM answers from the retrieved passages, citing them."
-        - "I use it to find where a method or a result appears across the papers I have collected, to search my own notes, and to check manuscript text against its sources. The same interface opens a terminal with Cantera and ASE. Every service runs on our own hardware, so unpublished data and drafts stay on the cluster."
+        - "I use it to find where a method or a result appears across the papers I have collected, to search my own notes, and to check manuscript text against its sources. The same interface opens a terminal with Cantera and ASE. Every service runs on local hardware, so unpublished data and drafts stay on the cluster."
   track_diagram: "diagrams/rag-assistant.html"
   track_diagram_title: "Retrieval pipeline"
-  track_diagram_aside: "Local LLM services"
+  track_diagram_aside: "Open WebUI · Docling · Ollama · Qdrant"
   track_diagram_caption: "Documents are indexed once; each question is answered from the passages retrieved for it."
 
 - id: "spa2csv"
@@ -67,13 +67,13 @@
     - "PyInstaller"
     - "pytest"
     - "Claude Code"
-  status: "Released, MIT licence"
+  status: "Released, MIT license"
   source: "https://github.com/yuyeolchoi/spa2csv_gui"
-  summary: "A desktop tool that batch-converts Thermo OMNIC .spa FT-IR spectra to CSV without OMNIC installed."
+  summary: "A desktop tool (spa2csv) that batch-converts Thermo OMNIC .spa FT-IR spectra to CSV without OMNIC installed."
   links:
     - label: "Source code on GitHub"
       url: "https://github.com/yuyeolchoi/spa2csv_gui"
-      note: "MIT licence; Python 3.11 or later to run from source"
+      note: "MIT license; Python 3.11 or later to run from source"
     - label: "Windows executable, no install"
       url: "https://github.com/yuyeolchoi/spa2csv_gui/releases"
       note: "x64 and x86 builds on the Releases page"
@@ -82,8 +82,8 @@
   diagram_caption: "The manual export in OMNIC against the converter's single pass."
   body:
     - "I wrote it because exporting in-situ DRIFT IR series through OMNIC meant saving every spectrum by hand. The tool loads a whole folder, including the extension-less files OMNIC writes when it splits an .srs series, and converts them on a thread pool, so a full operando run is exported in one step."
-    - "The CSV output matches OMNIC's own export exactly: it was validated point by point against a Nicolet iS50 export, so existing analysis scripts need no change. It ships as a Windows executable with an English and Korean interface and a pytest suite."
-    - "The code was written with Claude Code (Anthropic's coding agent) from my specification: I defined the file format behaviour, the batch workflow and the requirement that the output match OMNIC's export, and validated the result against spectra from our Nicolet iS50. I maintain and release it."
+    - "The CSV output matches OMNIC's own export exactly: it was validated point by point against an export from our Nicolet iS50, so existing analysis scripts need no change. It ships as a Windows executable with an English and Korean interface and a pytest suite."
+    - "The code was written with Claude Code (Anthropic's coding agent) from my specification: I defined the file format behaviour, the batch workflow and the requirement that the output match OMNIC's export, and I ran that validation myself. I maintain and release it."
   image: ""
   image_alt: ""
   caption: ""

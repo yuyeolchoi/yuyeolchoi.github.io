@@ -3,10 +3,10 @@
   asking row, drawn with the shared .flow component (one line above 60rem,
   stacked below). No model names by the owner's choice.
 {% endcomment %}
-<div class="flow-diagram">
+<div class="flow-diagram" role="group" aria-label="Retrieval pipeline. Indexing: PDF, DOCX and Markdown files are parsed with Docling, embedded with bge-m3 and stored in a Qdrant vector index. Asking: a question runs a hybrid search with reranking over that Qdrant index, and a local LLM answers with its sources.">
   <p class="flow-title">Indexing: papers, lab notes and drafts</p>
   <ol class="flow">
-    <li>PDF and DOCX files</li>
+    <li>PDF, DOCX and Markdown files</li>
     <li>Docling parsing</li>
     <li>bge-m3 embeddings</li>
     <li class="flow-result">Qdrant vector index</li>
@@ -14,7 +14,7 @@
   <p class="flow-title">Asking: a question in Open WebUI</p>
   <ol class="flow">
     <li>Question</li>
-    <li>Hybrid search and reranking</li>
+    <li class="flow-link">Hybrid search and reranking<span class="flow-sub">queries the Qdrant vector index</span></li>
     <li>Local LLM</li>
     <li class="flow-result">Answer with its sources</li>
   </ol>
