@@ -248,6 +248,8 @@ small, .meta, figcaption, th, label { font-size: var(--text-md); font-weight: 50
 .project-figure figcaption { margin-top: var(--space-xs); color: var(--color-muted); }
 @media (min-width: 60rem) {
   .project { grid-template-columns: 8fr 4fr; align-items: start; }
+  .project.solo .project-main { grid-column: 1 / -1; }
+  .project.solo .project-main > p:not(.project-kicker) { max-width: 70ch; }
 }
 .project-links { margin: 0; padding: var(--space-md) 0 0; list-style: none; border-top: var(--rule-bar) solid var(--color-ink); display: grid; gap: var(--space-md); }
 .project-links a { font-family: var(--font-display); font-weight: 500; }

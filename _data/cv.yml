@@ -89,6 +89,8 @@ skills:
       - "Slurm job scheduling"
       - "environment-module software deployment"
       - "secure remote access (Tailscale VPN)"
+      - "self-hosted LLM and retrieval (RAG) services (Open WebUI, Qdrant, Docling, Ollama)"
+      - "cluster telemetry dashboard (built with an AI coding assistant)"
 
 software:
   - title: "SPA to CSV converter (spa2csv_gui)"

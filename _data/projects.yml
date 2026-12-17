@@ -31,11 +31,34 @@
   body:
     - "I assembled the machine myself from used computers and workstation-class components, installed the operating system, and set up Slurm job scheduling with an environment-module software stack so that ORCA, Quantum ESPRESSO, SIESTA and xTB can be loaded per job. Secure remote access runs over Tailscale."
     - "The server is not a one-off build: I keep it running and adjust it as the calculations demand, which is where most of the practical knowledge of running research computing on a small budget has come from."
+    - "A telemetry dashboard, written with an AI coding assistant, shows load, temperatures, GPU memory and the Slurm queue on both nodes, along with the state of every service on the cluster."
   # TODO(owner): add a sentence on a concrete modification made during operation
   # (a GPU swap, a queue setting, a storage change) once confirmed.
   image: "/assets/images/projects/compute-server.jpg"
   image_alt: "A machine under repair with its parts out: a two-fan liquid-cooler radiator in front, the graphics card and power supply behind it, resting on a second workstation server."
   caption: "2026, mid-repair after a hardware failure: the radiator, graphics card and power supply out on the bench. The workstation server underneath kept running."
+
+- id: "research-assistant"
+  title: "Local LLM research assistant"
+  type: "Research tooling"
+  stack:
+    - "Open WebUI"
+    - "Docling"
+    - "Ollama"
+    - "Qdrant"
+  status: "In daily use"
+  source: ""
+  summary: "A retrieval-augmented LLM hosted on the cluster's Node 1 that searches my paper library and lab notes and helps me draft manuscripts."
+  body:
+    - "Papers, experiment notes and drafts are parsed with Docling (PDF and DOCX), embedded with bge-m3 through Ollama and stored in a Qdrant vector database. A question asked in Open WebUI runs a hybrid search with a reranker over that index, and a locally served LLM answers from the passages it retrieves, citing them."
+    - "I use it three ways: to find where a method or a result appears across the papers I have collected, to search my own experiment notes, and to draft and check manuscript text against the sources behind it. The same interface also opens a terminal with Cantera and ASE for quick calculations and plots."
+    - "Every service runs on our own hardware, so unpublished data and drafts stay on the cluster."
+  diagram: "diagrams/rag-assistant.html"
+  diagram_title: "Retrieval pipeline"
+  diagram_caption: "Documents are indexed once; each question is answered from the passages retrieved for it."
+  image: ""
+  image_alt: ""
+  caption: ""
 
 - id: "spa2csv"
   title: "SPA to CSV converter"
