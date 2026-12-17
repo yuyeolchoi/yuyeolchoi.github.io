@@ -1,9 +1,10 @@
 {% comment %}
   Cluster schematic, as plain HTML boxes with CSS connectors so it reflows on a
   phone. Structure from the owner: the head node and Node 1 are one machine,
-  Node 2 is a GPU-only node, and a dedicated NAS is shared by both nodes.
+  Node 2 is a CPU and GPU compute worker, and a dedicated NAS over Tailscale
+  keeps backups and archives (it is not a shared working mount).
 {% endcomment %}
-<div class="cluster-diagram" role="group" aria-label="Cluster layout: a laptop reaches the head node over Tailscale; the head node, which is also Node 1, runs Slurm, the calculations on CPU and the local LLM services, and dispatches GPU jobs to Node 2; a dedicated NAS is mounted on both nodes.">
+<div class="cluster-diagram" role="group" aria-label="Cluster layout: a laptop reaches the head node over Tailscale. The head node, which is also Node 1, runs the Slurm controller, the telemetry dashboard, calculations and the local LLM services. Node 2 is a compute worker that takes CPU and GPU jobs from the head node and runs auxiliary retrieval tasks when idle. Both nodes back up to a dedicated NAS over Tailscale.">
   <div class="cl-box cl-access">
     <strong>Access</strong>
     <p>Laptop or workstation, anywhere</p>
@@ -24,18 +25,22 @@
     </div>
   </div>
   <div class="cl-box cl-node2">
-    <strong>Node 2, GPU only</strong>
+    <strong>Node 2, compute worker</strong>
     <div class="cl-groups">
       <div class="cl-group">
         <em>Calculations</em>
-        <span>GPU jobs; a Slurm worker that takes jobs from the head node</span>
+        <span>CPU and GPU jobs scheduled from the head node</span>
+      </div>
+      <div class="cl-group">
+        <em>Auxiliary retrieval tasks</em>
+        <span>Run when idle and yield to Slurm</span>
       </div>
     </div>
   </div>
-  <p class="cl-shared">Shared by Node 1 and Node 2</p>
+  <p class="cl-shared">Both nodes back up over Tailscale</p>
   <div class="cl-box cl-nas">
     <strong>Dedicated NAS</strong>
-    <p>Shared storage mounted on both nodes</p>
-    <span>Inputs, results and backups</span>
+    <p>Backups and shared archive over Tailscale</p>
+    <span>Not a working mount for running jobs</span>
   </div>
 </div>

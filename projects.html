@@ -69,7 +69,7 @@ description: "Research infrastructure and tools built by Yuyeol Choi."
               {% for track in project.tracks %}
                 <section class="track" id="{{ track.id }}" aria-labelledby="{{ track.id }}-title">
                   <h3 id="{{ track.id }}-title">{{ track.title }}</h3>
-                  {% if track.stack.size > 0 %}<p class="track-stack">{{ track.stack | join: ", " }}</p>{% endif %}
+                  {% if track.stack.size > 0 %}<p class="track-stack">{{ track.stack | join: " · " }}</p>{% endif %}
                   {% for paragraph in track.body %}
                     <p>{{ paragraph }}</p>
                   {% endfor %}
