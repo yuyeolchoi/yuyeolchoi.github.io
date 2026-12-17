@@ -3,7 +3,7 @@
   phone. Structure from the owner: the head node and Node 1 are one machine,
   Node 2 is a GPU-only node, and a dedicated NAS is shared by both nodes.
 {% endcomment %}
-<div class="cluster-diagram" role="group" aria-label="Cluster layout: a laptop reaches the head node over Tailscale; the head node, which is also Node 1, runs Slurm and dispatches GPU jobs to Node 2; a dedicated NAS is mounted on both nodes.">
+<div class="cluster-diagram" role="group" aria-label="Cluster layout: a laptop reaches the head node over Tailscale; the head node, which is also Node 1, runs Slurm, the calculations on CPU and the local LLM services, and dispatches GPU jobs to Node 2; a dedicated NAS is mounted on both nodes.">
   <div class="cl-box cl-access">
     <strong>Access</strong>
     <p>Laptop or workstation, anywhere</p>
@@ -11,17 +11,26 @@
   </div>
   <div class="cl-box cl-head">
     <strong>Head node and Node 1, one machine</strong>
-    <ul>
-      <li>Slurm controller and login</li>
-      <li>Environment modules: ORCA, Quantum ESPRESSO, SIESTA, xTB, UMA (fairchem), MACE</li>
-      <li>Node 1 roles: local LLM and retrieval services, MLIP models, CPU calculations</li>
-      <li>Telemetry dashboard for both nodes</li>
-    </ul>
+    <p>Slurm controller and login, telemetry dashboard</p>
+    <div class="cl-groups">
+      <div class="cl-group">
+        <em>Calculations</em>
+        <span>CPU jobs and MLIP models; ORCA, Quantum ESPRESSO, SIESTA, xTB, UMA, MACE as modules</span>
+      </div>
+      <div class="cl-group">
+        <em>Local LLM services</em>
+        <span>LLM inference, Docling, embeddings, Qdrant, Open WebUI</span>
+      </div>
+    </div>
   </div>
   <div class="cl-box cl-node2">
     <strong>Node 2, GPU only</strong>
-    <p>GPU calculations</p>
-    <span>Slurm compute worker; jobs dispatched from the head node</span>
+    <div class="cl-groups">
+      <div class="cl-group">
+        <em>Calculations</em>
+        <span>GPU jobs; a Slurm worker that takes jobs from the head node</span>
+      </div>
+    </div>
   </div>
   <p class="cl-shared">Shared by Node 1 and Node 2</p>
   <div class="cl-box cl-nas">
