@@ -34,12 +34,6 @@ description: "Research infrastructure and tools built by Yuyeol Choi."
             {% for paragraph in project.body %}
               <p>{{ paragraph }}</p>
             {% endfor %}
-            {% if project.inline_image %}
-              <figure class="project-inline">
-                <img src="{{ project.inline_image | relative_url }}" alt="{{ project.inline_image_alt }}" loading="lazy" width="906" height="115">
-                {% if project.inline_caption %}<figcaption>{{ project.inline_caption }}</figcaption>{% endif %}
-              </figure>
-            {% endif %}
           </div>
           {% if image != "" %}
             <figure class="project-figure">

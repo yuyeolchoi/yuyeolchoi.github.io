@@ -32,9 +32,6 @@
   body:
     - "I installed the operating systems, set up Slurm across both nodes, added a dedicated NAS for backups and archives, and secured remote access over Tailscale."
     - "The cluster is not a one-off build: I keep it running and adjust it as the work demands, which is where most of the practical knowledge of running research computing on a small budget has come from. A telemetry dashboard, written with an AI coding assistant, shows load, temperatures, GPU memory, the Slurm queue and the state of every service."
-  inline_image: "/assets/images/projects/dashboard-node2.png"
-  inline_image_alt: "Node 2 panel of the cluster's telemetry dashboard: status light, then load bars for CPU, RAM, GPU, VRAM, GPU temperature and scratch storage, with no readings shown."
-  inline_caption: "Node 2 panel of the telemetry dashboard. Hardware names, addresses and readings removed."
   # TODO(owner): add a sentence on a concrete modification made during operation
   # (a GPU swap, a queue setting, a storage change) once confirmed.
   image: "/assets/images/projects/compute-server.jpg"
