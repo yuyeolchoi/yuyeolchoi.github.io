@@ -13,9 +13,13 @@
 #   image       path under /assets/images/projects/, or "" for no photograph
 #   image_alt   what the photograph shows (required when image is set)
 #   caption     one fact under the photograph (what, where, when)
+#   diagram     include under _includes/ drawn full width below the entry (optional)
+#   tracks      optional list of {id, title, stack, body} shown side by side under the diagram
+#   track_diagram, track_diagram_title, track_diagram_aside, track_diagram_caption
+#               optional second full-width diagram below the tracks
 
 - id: "compute-server"
-  title: "Research compute server: build and ongoing operation"
+  title: "Research compute cluster: build and operation"
   type: "Infrastructure"
   stack:
     - "Linux"
@@ -24,41 +28,35 @@
     - "Tailscale"
   status: "In daily use"
   source: ""
-  summary: "A Linux compute server assembled from second-hand computers and workstation parts, which runs my DFT production calculations."
-  diagram: "diagrams/compute-server.html"
-  diagram_wide: true
-  diagram_caption: "How a job travels: from a laptop over Tailscale into Slurm, which places it on the node whose role fits; the NAS holds what the nodes read and write."
+  summary: "A two-node Linux cluster assembled from second-hand computers and workstation parts. It runs my DFT and MLIP calculations and the local LLM tools I use for literature and writing."
   body:
-    - "I assembled the machine myself from used computers and workstation-class components, installed the operating system, and set up Slurm job scheduling with an environment-module software stack so that ORCA, Quantum ESPRESSO, SIESTA and xTB can be loaded per job. Secure remote access runs over Tailscale."
-    - "The server is not a one-off build: I keep it running and adjust it as the calculations demand, which is where most of the practical knowledge of running research computing on a small budget has come from."
-    - "A telemetry dashboard, written with an AI coding assistant, shows load, temperatures, GPU memory and the Slurm queue on both nodes, along with the state of every service on the cluster."
+    - "I assembled the machines myself from used computers and workstation-class components, installed the operating systems, set up Slurm across both nodes with a dedicated NAS for shared storage, and secured remote access over Tailscale."
+    - "The cluster is not a one-off build: I keep it running and adjust it as the work demands, which is where most of the practical knowledge of running research computing on a small budget has come from. A telemetry dashboard, written with an AI coding assistant, shows load, temperatures, GPU memory, the Slurm queue and the state of every service."
   # TODO(owner): add a sentence on a concrete modification made during operation
   # (a GPU swap, a queue setting, a storage change) once confirmed.
   image: "/assets/images/projects/compute-server.jpg"
   image_alt: "A machine under repair with its parts out: a two-fan liquid-cooler radiator in front, the graphics card and power supply behind it, resting on a second workstation server."
   caption: "2026, mid-repair after a hardware failure: the radiator, graphics card and power supply out on the bench. The workstation server underneath kept running."
-
-- id: "research-assistant"
-  title: "Local LLM research assistant"
-  type: "Research tooling"
-  stack:
-    - "Open WebUI"
-    - "Docling"
-    - "Ollama"
-    - "Qdrant"
-  status: "In daily use"
-  source: ""
-  summary: "A retrieval-augmented LLM hosted on the cluster's Node 1 that searches my paper library and lab notes and helps me draft manuscripts."
-  body:
-    - "Papers, experiment notes and drafts are parsed with Docling (PDF and DOCX), embedded with bge-m3 through Ollama and stored in a Qdrant vector database. A question asked in Open WebUI runs a hybrid search with a reranker over that index, and a locally served LLM answers from the passages it retrieves, citing them."
-    - "I use it three ways: to find where a method or a result appears across the papers I have collected, to search my own experiment notes, and to draft and check manuscript text against the sources behind it. The same interface also opens a terminal with Cantera and ASE for quick calculations and plots."
-    - "Every service runs on our own hardware, so unpublished data and drafts stay on the cluster."
-  diagram: "diagrams/rag-assistant.html"
-  diagram_title: "Retrieval pipeline"
-  diagram_caption: "Documents are indexed once; each question is answered from the passages retrieved for it."
-  image: ""
-  image_alt: ""
-  caption: ""
+  diagram: "diagrams/compute-server.html"
+  diagram_caption: "How work travels: from a laptop over Tailscale into the head node, where Slurm places calculations on the node whose role fits and the local LLM services answer directly; the NAS holds what both nodes read and write."
+  # Two uses of the same hardware, shown side by side under the architecture diagram.
+  tracks:
+    - id: "calculations"
+      title: "Calculations"
+      stack: ["ORCA", "Quantum ESPRESSO", "SIESTA", "xTB", "UMA (fairchem)", "MACE"]
+      body:
+        - "Slurm queues DFT and MLIP jobs on both nodes, and an environment-module stack loads ORCA, Quantum ESPRESSO, SIESTA and xTB per job. Machine-learned interatomic potentials (UMA, MACE) screen structures on the GPU before DFT checks the energies."
+        - "Node 1 takes CPU calculations and MLIP runs; Node 2 is a GPU worker that Slurm sends jobs to from the head node."
+    - id: "local-llm"
+      title: "Local LLM services"
+      stack: ["Open WebUI", "Docling", "Ollama", "Qdrant"]
+      body:
+        - "A retrieval-augmented LLM on Node 1 searches my paper library and experiment notes and helps me draft manuscripts. Documents are parsed with Docling, embedded with bge-m3 through Ollama and indexed in Qdrant; a question in Open WebUI runs a hybrid search with a reranker, and a locally served LLM answers from the retrieved passages, citing them."
+        - "I use it to find where a method or a result appears across the papers I have collected, to search my own notes, and to check manuscript text against its sources. The same interface opens a terminal with Cantera and ASE. Every service runs on our own hardware, so unpublished data and drafts stay on the cluster."
+  track_diagram: "diagrams/rag-assistant.html"
+  track_diagram_title: "Retrieval pipeline"
+  track_diagram_aside: "Local LLM services"
+  track_diagram_caption: "Documents are indexed once; each question is answered from the passages retrieved for it."
 
 - id: "spa2csv"
   title: "SPA to CSV converter"

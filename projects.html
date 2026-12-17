@@ -8,7 +8,7 @@ description: "Research infrastructure and tools built by Yuyeol Choi."
   <div class="container grid">
     <div class="span-8">
       <h1>Projects</h1>
-      <p class="lead">Infrastructure and tools I built for my own research and keep in use: a compute server assembled by hand, the research assistant that runs on it, and the software that moves data out of the instruments.</p>
+      <p class="lead">Infrastructure and tools I built for my own research and keep in use: a two-node cluster assembled by hand, with the calculations and local LLM tools it runs, and the software that moves data out of the instruments.</p>
     </div>
   </div>
 </section>
@@ -62,6 +62,30 @@ description: "Research infrastructure and tools built by Yuyeol Choi."
               </div>
               {% include {{ diagram }} %}
               {% if project.diagram_caption and project.diagram_caption != "" %}<figcaption>{{ project.diagram_caption }}</figcaption>{% endif %}
+            </figure>
+          {% endif %}
+          {% if project.tracks.size > 0 %}
+            <div class="project-tracks">
+              {% for track in project.tracks %}
+                <section class="track" id="{{ track.id }}" aria-labelledby="{{ track.id }}-title">
+                  <h3 id="{{ track.id }}-title">{{ track.title }}</h3>
+                  {% if track.stack.size > 0 %}<p class="track-stack">{{ track.stack | join: ", " }}</p>{% endif %}
+                  {% for paragraph in track.body %}
+                    <p>{{ paragraph }}</p>
+                  {% endfor %}
+                </section>
+              {% endfor %}
+            </div>
+          {% endif %}
+          {% assign track_diagram = project.track_diagram | default: "" %}
+          {% if track_diagram != "" %}
+            <figure class="project-figure project-diagram project-diagram-wide">
+              <div class="project-diagram-head">
+                <h3 class="project-diagram-title">{{ project.track_diagram_title }}</h3>
+                {% if project.track_diagram_aside %}<p class="project-diagram-aside">{{ project.track_diagram_aside }}</p>{% endif %}
+              </div>
+              {% include {{ track_diagram }} %}
+              {% if project.track_diagram_caption and project.track_diagram_caption != "" %}<figcaption>{{ project.track_diagram_caption }}</figcaption>{% endif %}
             </figure>
           {% endif %}
         </article>
