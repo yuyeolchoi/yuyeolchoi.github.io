@@ -8,7 +8,7 @@ description: "Research infrastructure and tools built by Yuyeol Choi."
   <div class="container grid">
     <div class="span-8">
       <h1>Projects</h1>
-      <p class="lead">Infrastructure and tools I built for my own research and keep in use: a compute server assembled by hand and the software that moves data out of the instruments.</p>
+      <p class="lead">Infrastructure and tools I built for my own research and keep in use: a compute server assembled by hand, the research assistant that runs on it, and the software that moves data out of the instruments.</p>
     </div>
   </div>
 </section>
@@ -20,7 +20,9 @@ description: "Research infrastructure and tools built by Yuyeol Choi."
         {% assign source = project.source | default: "" %}
         {% assign image = project.image | default: "" %}
         {% assign diagram = project.diagram | default: "" %}
-        <article class="project" id="{{ project.id }}">
+        {% assign solo = false %}
+        {% if image == "" and source == "" %}{% unless project.links.size > 0 %}{% assign solo = true %}{% endunless %}{% endif %}
+        <article class="project{% if solo %} solo{% endif %}" id="{{ project.id }}">
           <div class="project-main">
             <p class="project-kicker">
               <span>{{ project.type }}</span>

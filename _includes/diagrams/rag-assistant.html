@@ -1,0 +1,21 @@
+{% comment %}
+  Retrieval pipeline of the local LLM research assistant: an indexing row and an
+  asking row, drawn with the shared .flow component (one line above 60rem,
+  stacked below). No model names by the owner's choice.
+{% endcomment %}
+<div class="flow-diagram">
+  <p class="flow-title">Indexing: papers, lab notes and drafts</p>
+  <ol class="flow">
+    <li>PDF and DOCX files</li>
+    <li>Docling parsing</li>
+    <li>bge-m3 embeddings</li>
+    <li class="flow-result">Qdrant vector index</li>
+  </ol>
+  <p class="flow-title">Asking: a question in Open WebUI</p>
+  <ol class="flow">
+    <li>Question</li>
+    <li>Hybrid search and reranking</li>
+    <li>Local LLM</li>
+    <li class="flow-result">Answer with its sources</li>
+  </ol>
+</div>

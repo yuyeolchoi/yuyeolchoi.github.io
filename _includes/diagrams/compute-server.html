@@ -14,13 +14,14 @@
     <ul>
       <li>Slurm controller and login</li>
       <li>Environment modules: ORCA, Quantum ESPRESSO, SIESTA, xTB, UMA (fairchem), MACE</li>
-      <li>Node 1 roles: local LLM, MLIP models, CPU calculations</li>
+      <li>Node 1 roles: local LLM and retrieval services, MLIP models, CPU calculations</li>
+      <li>Telemetry dashboard for both nodes</li>
     </ul>
   </div>
   <div class="cl-box cl-node2">
     <strong>Node 2, GPU only</strong>
     <p>GPU calculations</p>
-    <span>Jobs dispatched by Slurm from the head node</span>
+    <span>Slurm compute worker; jobs dispatched from the head node</span>
   </div>
   <p class="cl-shared">Shared by Node 1 and Node 2</p>
   <div class="cl-box cl-nas">
