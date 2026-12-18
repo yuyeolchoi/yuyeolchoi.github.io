@@ -1,10 +1,12 @@
 {% comment %}
   Cluster schematic, as plain HTML boxes with CSS connectors so it reflows on a
-  phone. Structure from the owner: the head node and Node 1 are one machine,
-  Node 2 is a CPU and GPU compute worker, and a dedicated NAS over Tailscale
-  keeps backups and archives (it is not a shared working mount).
+  phone. Structure from the owner: the head node and Node 1 are one machine;
+  Node 2 is a CPU and FP64-capable GPU worker in a separate place, joined over
+  Tailscale; each node runs jobs from its own NVMe scratch, with rsync moving
+  inputs and results; the dedicated NAS takes incremental backups and is not
+  mounted live. No hostnames, addresses, ports or hardware models.
 {% endcomment %}
-<div class="cluster-diagram" role="group" aria-label="Cluster layout: a laptop reaches the head node over Tailscale. The head node, which is also Node 1, runs the Slurm controller, the telemetry dashboard, calculations and the local LLM services. Node 2 is a compute worker that takes CPU and GPU jobs from the head node and runs auxiliary retrieval tasks when idle. Both nodes back up to a dedicated NAS over Tailscale.">
+<div class="cluster-diagram" role="group" aria-label="Cluster layout: a laptop reaches the head node over Tailscale. The head node, which is also Node 1, runs the Slurm controller, the telemetry dashboard, CPU jobs and the local LLM services on its own GPU. Node 2, in a separate place and joined over Tailscale, runs CPU jobs and FP64 GPU calculations, plus helper AI services that release the GPU whenever a Slurm GPU job starts. Each node works from its own NVMe scratch, with rsync moving inputs and results, and both nodes back up incrementally to a dedicated NAS that is not mounted live.">
   <div class="cl-box cl-access">
     <strong>Access</strong>
     <p>Laptop or workstation, anywhere</p>
@@ -16,31 +18,33 @@
     <div class="cl-groups">
       <div class="cl-group">
         <em>Calculations</em>
-        <span>CPU jobs and MLIP models; ORCA, Quantum ESPRESSO, SIESTA, xTB, UMA, MACE as modules</span>
+        <span>CPU jobs from the shared queue</span>
       </div>
       <div class="cl-group">
         <em>Local LLM services</em>
-        <span>LLM inference, Docling, embeddings, Qdrant, Open WebUI</span>
+        <span>LLM inference on this node's GPU, Open WebUI, Qdrant, analysis terminal</span>
       </div>
     </div>
+    <span>Local NVMe scratch</span>
   </div>
   <div class="cl-box cl-node2">
     <strong>Node 2, compute worker</strong>
     <div class="cl-groups">
       <div class="cl-group">
         <em>Calculations</em>
-        <span>CPU and GPU jobs scheduled from the head node</span>
+        <span>CPU jobs and FP64 GPU jobs: CP2K, LAMMPS, MLIP and Sella runs</span>
       </div>
       <div class="cl-group">
-        <em>Auxiliary retrieval tasks</em>
-        <span>Run when idle and yield to Slurm</span>
+        <em>AI helper services</em>
+        <span>Reranking, document parsing and embedding, ComfyUI; the GPU is released when a Slurm GPU job starts</span>
       </div>
     </div>
+    <span>Local NVMe scratch; in a separate place, joined over Tailscale</span>
   </div>
-  <p class="cl-shared">Both nodes back up over Tailscale</p>
+  <p class="cl-shared">Incremental backups over Tailscale</p>
   <div class="cl-box cl-nas">
     <strong>Dedicated NAS</strong>
-    <p>Backups and shared archive over Tailscale</p>
-    <span>Not a working mount for running jobs</span>
+    <p>Incremental backups from both nodes</p>
+    <span>Not mounted live; jobs run from local scratch</span>
   </div>
 </div>

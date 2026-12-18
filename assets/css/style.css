@@ -283,6 +283,15 @@ small, .meta, figcaption, th, label { font-size: var(--text-md); font-weight: 50
 .flow .flow-result { border-color: var(--color-accent); border-width: var(--rule-bar); }
 .flow .flow-link { border-style: dashed; }
 .flow-sub { display: block; margin-top: var(--space-3xs); color: var(--color-muted); font-size: var(--text-sm); }
+@media (min-width: 60rem) { .flow li { flex: 0 0 auto; white-space: nowrap; } }
+/* A long flow (five steps) stacks a little earlier, before its row would outgrow the column */
+@media (max-width: 68rem) {
+  .flow-long .flow { flex-direction: column; align-items: stretch; gap: var(--space-lg); }
+  .flow-long .flow li { white-space: normal; }
+  .flow-long .flow li + li { margin-left: 0; }
+  .flow-long .flow li + li::before { top: calc(-1 * var(--space-lg)); left: 50%; width: var(--rule-hair); height: calc(var(--space-lg) - 6px); }
+  .flow-long .flow li + li::after { top: -7px; left: 50%; transform: translateX(-50%); border-left: 4px solid transparent; border-right: 4px solid transparent; border-top: 6px solid var(--color-rule-2); border-bottom: 0; }
+}
 .flow-note { padding-top: var(--space-2xs); border-top: var(--rule-hair) dashed var(--color-rule-2); color: var(--color-muted); font-size: var(--text-md); }
 @media (max-width: 60rem) {
   .flow { flex-direction: column; align-items: stretch; gap: var(--space-lg); }
@@ -318,6 +327,7 @@ small, .meta, figcaption, th, label { font-size: var(--text-md); font-weight: 50
 .cl-box strong { display: block; margin-bottom: var(--space-2xs); font-family: var(--font-display); font-weight: 600; color: var(--color-ink); }
 .cl-box p { margin: 0; max-width: none; }
 .cl-box span { display: block; margin-top: var(--space-3xs); color: var(--color-muted); font-size: var(--text-sm); }
+.cl-box > span { margin-top: var(--space-sm); }
 .cl-box ul { margin: 0; padding-left: 1.1em; }
 .cl-box li + li { margin-top: var(--space-2xs); }
 .cl-nas { border-color: var(--color-accent); border-width: var(--rule-bar); }

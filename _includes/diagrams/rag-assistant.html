@@ -1,21 +1,22 @@
 {% comment %}
-  Retrieval pipeline of the local LLM research assistant: an indexing row and an
-  asking row, drawn with the shared .flow component (one line above 60rem,
-  stacked below). No model names by the owner's choice.
+  Retrieval pipeline of the local LLM services: an indexing row and an asking
+  row, drawn with the shared .flow component (one line above 60rem, stacked
+  below). No model names beyond the embedding model, by the owner's choice.
 {% endcomment %}
-<div class="flow-diagram" role="group" aria-label="Retrieval pipeline. Indexing: PDF, DOCX and Markdown files are parsed with Docling, embedded with bge-m3 and stored in a Qdrant vector index. Asking: a question runs a hybrid search with reranking over that Qdrant index, and a local LLM answers with its sources.">
-  <p class="flow-title">Indexing: papers, lab notes and drafts</p>
+<div class="flow-diagram flow-long" role="group" aria-label="Retrieval pipeline. Indexing: PDF, DOCX and Markdown files are parsed with Docling, embedded with bge-m3 and stored in three Qdrant collections, for papers, journals, and code and session handoffs. Asking: a question runs a hybrid search over those collections that matches meaning and chemical formulas, a reranker on Node 2 orders the results, and a local LLM on Node 1 answers with its sources.">
+  <p class="flow-title">Indexing: papers, journals and handoffs</p>
   <ol class="flow">
     <li>PDF, DOCX and Markdown files</li>
     <li>Docling parsing</li>
     <li>bge-m3 embeddings</li>
-    <li class="flow-result">Qdrant vector index</li>
+    <li class="flow-result">Three Qdrant collections<span class="flow-sub">papers, journals, handoffs</span></li>
   </ol>
   <p class="flow-title">Asking: a question in Open WebUI</p>
   <ol class="flow">
     <li>Question</li>
-    <li class="flow-link">Hybrid search and reranking<span class="flow-sub">queries the Qdrant vector index</span></li>
-    <li>Local LLM</li>
+    <li class="flow-link">Hybrid search<span class="flow-sub">meaning and chemical formulas</span></li>
+    <li>Reranking<span class="flow-sub">on Node 2</span></li>
+    <li>Local LLM<span class="flow-sub">on Node 1</span></li>
     <li class="flow-result">Answer with its sources</li>
   </ol>
 </div>
