@@ -26,37 +26,40 @@
     - "Slurm"
     - "Environment modules"
     - "Tailscale"
+    - "rsync"
   status: "In daily use"
   source: ""
-  summary: "A two-node Linux cluster that I assembled myself from second-hand computers and workstation parts. It runs my DFT and MLIP calculations and the local LLM tools I use for literature and writing."
+  summary: "A two-node Linux cluster that I assembled myself from second-hand computers and workstation parts. It runs my DFT, MD and MLIP calculations and the local AI tools I use for literature, analysis and writing."
   body:
-    - "I installed the operating systems, set up Slurm across both nodes, added a dedicated NAS for backups and archives, and secured remote access over Tailscale."
-    - "The cluster is not a one-off build: I keep it running and adjust it as the work demands, which is where most of the practical knowledge of running research computing on a small budget has come from. A telemetry dashboard, written with an AI coding assistant, shows load, temperatures, GPU memory, the Slurm queue and the state of every service."
+    - "The two nodes sit in separate places and are joined over Tailscale, with Slurm scheduling across both. Each node runs jobs from its own local NVMe scratch, and rsync-based scripts send inputs and collect results, so nothing depends on a shared file system over the WAN. A dedicated NAS takes incremental backups and is never mounted live."
+    - "The cluster is not a one-off build: I keep it running and adjust it as the work demands, which is where most of what I know about running research computing on a small budget has come from. A telemetry dashboard, written with an AI coding assistant, shows both nodes' hardware in one top-down strip, a topology map that filters by workflow, an environment-module catalog it scans on its own, and a check that no service sends data off the cluster."
   # TODO(owner): add a sentence on a concrete modification made during operation
   # (a GPU swap, a queue setting, a storage change) once confirmed.
   image: "/assets/images/projects/compute-server.jpg"
   image_alt: "A machine under repair with its parts out: a two-fan liquid-cooler radiator in front, the graphics card and power supply behind it, resting on a second workstation server."
   caption: "2026, mid-repair after a hardware failure: the radiator, graphics card and power supply out on the bench. The workstation server underneath kept running."
   diagram: "diagrams/compute-server.html"
-  diagram_caption: "How work travels: from a laptop over Tailscale into the head node, where Slurm schedules calculations on either node and the local LLM services answer directly; both nodes back up to the NAS over Tailscale."
+  diagram_caption: "How work travels: from a laptop over Tailscale to the head node, where Slurm sends each calculation to the node that suits it. Inputs and results move between the nodes' local scratch by rsync, and both nodes back up incrementally to the NAS."
   # Two uses of the same hardware, shown side by side under the architecture diagram.
   tracks:
     - id: "calculations"
       title: "Calculations"
-      stack: ["ORCA", "Quantum ESPRESSO", "SIESTA", "xTB", "UMA (fairchem)", "MACE"]
+      stack: ["ORCA", "Quantum ESPRESSO", "SIESTA", "CP2K (CUDA)", "LAMMPS (Kokkos, ReaxFF, MACE ML-IAP)", "xTB", "MACE", "UMA (FAIRChem)", "Sella"]
       body:
-        - "Slurm queues DFT and MLIP jobs on both nodes, and an environment-module stack loads ORCA, Quantum ESPRESSO, SIESTA and xTB per job. Machine-learned interatomic potentials (UMA, MACE) screen structures on the GPU before DFT checks the energies."
-        - "Both nodes take CPU and GPU jobs from the same queue; Node 2 lends its idle time to retrieval tasks and yields to Slurm when a job arrives."
+        - "Slurm runs DFT, MD and MLIP jobs, and an environment-module stack loads each code per job. Machine-learned interatomic potentials (MACE, UMA) screen structures and drive transition-state searches with Sella before DFT checks the energies."
+        - "Jobs go where their hardware fits. FP64-heavy GPU work (CP2K, LAMMPS with Kokkos and ReaxFF, MLIP and Sella runs) goes to Node 2, which keeps Node 1's GPU free for LLM inference, and both nodes share one CPU queue of 32 cores."
+        - "A Slurm Prolog script keeps the AI tooling out of the way: when a GPU job starts on Node 2, the helper services there release their GPU memory, waiting for any image render in progress to finish first, so calculations never compete with them."
     - id: "local-llm"
       title: "Local LLM services"
-      stack: ["Open WebUI", "Docling", "Ollama", "Qdrant"]
+      stack: ["Open WebUI", "Docling", "Ollama", "Qdrant", "ComfyUI"]
       body:
-        - "A retrieval-augmented LLM on Node 1 searches my paper library and experiment notes and helps me draft manuscripts. Documents are parsed with Docling, embedded with bge-m3 through Ollama and indexed in Qdrant; a question in Open WebUI runs a hybrid search with a reranker, and a locally served LLM answers from the retrieved passages, citing them."
-        - "I use it to find where a method or a result appears across the papers I have collected, to search my own notes, and to check manuscript text against its sources. The same interface opens a terminal with Cantera and ASE. Every service runs on local hardware, so unpublished data and drafts stay on the cluster."
+        - "A retrieval-augmented LLM on Node 1 searches three separate Qdrant collections: published papers, my research and experiment journals, and code and session handoffs. Documents are parsed with Docling and embedded with bge-m3; a question in Open WebUI runs a hybrid search that matches both meaning and chemical formulas, a reranker on Node 2 orders the results, and the local LLM answers from the retrieved passages, citing them."
+        - "Its terminal holds a catalysis analysis environment (SpectroChemPy for DRIFTS, pyGAPS for BET physisorption, pybaselines, lmfit, Cantera, ASE and pymatgen) that draws publication-resolution plots inline. Every service runs on local hardware, so unpublished data and drafts stay on the cluster."
+        - "A sandboxed Slurm bridge with a whitelist of allowed actions lets the assistant draft DFT and MD inputs and submit or fetch Node 2 jobs, always after a dry run that I review, and without shell access to either host. ComfyUI on Node 2 is connected to Open WebUI without interrupting the LLM, and I use it to prototype graphical abstracts and 3D catalyst illustrations alongside the experimental and computational figures."
   track_diagram: "diagrams/rag-assistant.html"
   track_diagram_title: "Retrieval pipeline"
-  track_diagram_aside: "Open WebUI · Docling · Ollama · Qdrant"
-  track_diagram_caption: "Documents are indexed once; each question is answered from the passages retrieved for it."
+  track_diagram_aside: "Open WebUI&nbsp;· Docling&nbsp;· Ollama&nbsp;· Qdrant"
+  track_diagram_caption: "Documents are indexed once into three collections; each question is answered from the passages retrieved for it."
 
 - id: "spa2csv"
   title: "SPA to CSV converter"

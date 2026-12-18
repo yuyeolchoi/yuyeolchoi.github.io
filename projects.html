@@ -8,7 +8,7 @@ description: "Research infrastructure and tools built by Yuyeol Choi."
   <div class="container grid">
     <div class="span-8">
       <h1>Projects</h1>
-      <p class="lead">Infrastructure and tools I built for my own research and keep in use: a two-node cluster assembled by hand, with the calculations and local LLM tools it runs, and the software that moves data out of the instruments.</p>
+      <p class="lead">Infrastructure and tools I built for my own research and keep in use: a two-node cluster assembled by hand, with the calculations and local AI tools it runs, and the software that moves data out of the instruments.</p>
     </div>
   </div>
 </section>
@@ -58,7 +58,7 @@ description: "Research infrastructure and tools built by Yuyeol Choi."
             <figure class="project-figure project-diagram project-diagram-wide">
               <div class="project-diagram-head">
                 <h3 class="project-diagram-title">{{ project.diagram_title | default: "System architecture & stack" }}</h3>
-                {% if project.stack.size > 0 %}<p class="project-diagram-aside">{{ project.stack | join: " · " }}</p>{% endif %}
+                {% if project.stack.size > 0 %}<p class="project-diagram-aside">{{ project.stack | join: "&nbsp;· " }}</p>{% endif %}
               </div>
               {% include {{ diagram }} %}
               {% if project.diagram_caption and project.diagram_caption != "" %}<figcaption>{{ project.diagram_caption }}</figcaption>{% endif %}
@@ -69,7 +69,7 @@ description: "Research infrastructure and tools built by Yuyeol Choi."
               {% for track in project.tracks %}
                 <section class="track" id="{{ track.id }}" aria-labelledby="{{ track.id }}-title">
                   <h3 id="{{ track.id }}-title">{{ track.title }}</h3>
-                  {% if track.stack.size > 0 %}<p class="track-stack">{{ track.stack | join: " · " }}</p>{% endif %}
+                  {% if track.stack.size > 0 %}<p class="track-stack">{{ track.stack | join: "&nbsp;· " }}</p>{% endif %}
                   {% for paragraph in track.body %}
                     <p>{{ paragraph }}</p>
                   {% endfor %}
