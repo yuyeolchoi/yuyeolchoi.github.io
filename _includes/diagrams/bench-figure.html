@@ -1,0 +1,19 @@
+{% comment %}
+  Two-panel benchmark figure. The SVGs are drawn by assets/js/bench-figure.js at
+  the panel's real width, so text stays one size on every screen; the data comes
+  from the entry's `figure` block. Without script, the same numbers show as lists.
+{% endcomment %}
+{% assign f = include.figure %}
+<div class="bench-figure">
+  <section class="bench-panel">
+    <h4 class="bench-title" id="bench-throughput-title">{{ f.throughput.title }}</h4>
+    <svg class="bench-svg" data-chart="throughput" role="img" aria-labelledby="bench-throughput-title bench-throughput-desc"><desc id="bench-throughput-desc">{% for r in f.throughput.rows %}{{ r.label }}, {{ r.context }} context: {{ r.min }} to {{ r.max }} tokens per second, time to first token {{ r.ttft }}. {% endfor %}</desc></svg>
+    <noscript><ul class="bench-fallback">{% for r in f.throughput.rows %}<li>{{ r.label }} ({{ r.context }}): {{ r.min }}–{{ r.max }} tok/s, TTFT {{ r.ttft }}</li>{% endfor %}</ul></noscript>
+  </section>
+  <section class="bench-panel">
+    <h4 class="bench-title" id="bench-accuracy-title">{{ f.accuracy.title }}</h4>
+    <svg class="bench-svg" data-chart="accuracy" role="img" aria-labelledby="bench-accuracy-title bench-accuracy-desc"><desc id="bench-accuracy-desc">{% for s in f.accuracy.series %}{{ s.label }}: {% for v in s.values %}{{ f.accuracy.stages[forloop.index0] }} {{ v }}%{% unless forloop.last %}, {% endunless %}{% endfor %} ({{ s.gain }}). {% endfor %}</desc></svg>
+    <noscript><ul class="bench-fallback">{% for s in f.accuracy.series %}<li>{{ s.label }}: {{ s.values | join: "% → " }}% ({{ s.gain }})</li>{% endfor %}</ul></noscript>
+  </section>
+  <script type="application/json" id="bench-data">{{ f | jsonify }}</script>
+</div>

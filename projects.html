@@ -8,7 +8,7 @@ description: "Research infrastructure and tools built by Yuyeol Choi."
   <div class="container grid">
     <div class="span-8">
       <h1>Projects</h1>
-      <p class="lead">Infrastructure and tools I built for my own research and keep in use: a two-node cluster assembled by hand, with the calculations and local AI tools it runs, and the software that moves data out of the instruments.</p>
+      <p class="lead">Infrastructure and tools I built for my own research and keep in use: a two-node workstation cluster assembled by hand, with the calculations and local AI tools it runs, and the software that moves data out of the instruments.</p>
     </div>
   </div>
 </section>
@@ -90,6 +90,16 @@ description: "Research infrastructure and tools built by Yuyeol Choi."
               </dl>
             </section>
           {% endif %}
+          {% if project.figure %}
+            <figure class="project-figure project-diagram-wide project-section">
+              <div class="project-diagram-head">
+                <h3 class="project-diagram-title">{{ project.figure.title }}</h3>
+                {% if project.figure.aside %}<p class="project-diagram-aside">{{ project.figure.aside }}</p>{% endif %}
+              </div>
+              {% include diagrams/bench-figure.html figure=project.figure %}
+              {% if project.figure.caption %}<figcaption>{{ project.figure.caption }}</figcaption>{% endif %}
+            </figure>
+          {% endif %}
           {% for table in project.tables %}
             <figure class="project-figure project-diagram-wide project-section">
               <div class="project-diagram-head">
@@ -123,3 +133,6 @@ description: "Research infrastructure and tools built by Yuyeol Choi."
     </div>
   </div>
 </section>
+
+{% assign has_figure = site.data.projects | where_exp: "p", "p.figure" %}
+{% if has_figure.size > 0 %}<script src="{{ '/assets/js/bench-figure.js' | relative_url }}" defer></script>{% endif %}
