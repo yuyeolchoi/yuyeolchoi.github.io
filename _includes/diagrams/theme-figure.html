@@ -1,0 +1,72 @@
+{% comment %}
+  Schematic drawing for each research theme on the Research page. These are
+  explanatory sketches, not data: the axes carry no numbers. The caption under
+  each one says what it shows, so the drawing itself is hidden from screen readers.
+{% endcomment %}
+{% case include.id %}
+{% when "c1-activation" %}
+<svg class="theme-svg" viewBox="0 0 240 150" aria-hidden="true" focusable="false">
+  <defs><marker id="tf-head-c1" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L8 4 L0 8 z" class="mi-accent"/></marker></defs>
+  <g class="tf-mol">
+    <line class="mi-line" x1="90" y1="56" x2="77" y2="47"/><line class="mi-line" x1="90" y1="56" x2="103" y2="47"/>
+    <line class="mi-line" x1="90" y1="56" x2="81" y2="69"/><line class="mi-line" x1="90" y1="56" x2="101" y2="67"/>
+    <circle class="tf-h" cx="77" cy="47" r="4.5"/><circle class="tf-h" cx="103" cy="47" r="4.5"/>
+    <circle class="tf-h" cx="81" cy="69" r="4.5"/><circle class="tf-h" cx="101" cy="67" r="4.5"/>
+    <circle class="tf-c" cx="90" cy="56" r="7"/>
+  </g>
+  <g class="tf-mol">
+    <path class="mi-line" d="M146 50.5 H154 M146 55.5 H154 M166 50.5 H174 M166 55.5 H174"/>
+    <circle class="tf-o" cx="140" cy="53" r="6.5"/><circle class="tf-c" cx="160" cy="53" r="6.5"/><circle class="tf-o" cx="180" cy="53" r="6.5"/>
+  </g>
+  <text class="mi-label" x="90" y="30" text-anchor="middle">CH₄</text>
+  <text class="mi-label" x="160" y="32" text-anchor="middle">CO₂</text>
+  <line class="mi-accent-line mi-dash" x1="90" y1="80" x2="90" y2="104" marker-end="url(#tf-head-c1)"/>
+  <line class="mi-accent-line mi-dash" x1="158" y1="66" x2="151" y2="104" marker-end="url(#tf-head-c1)"/>
+  {% for i in (0..9) %}{% assign x = i | times: 20 | plus: 30 %}<circle class="{% if x == 90 or x == 150 %}tf-site{% else %}tf-atom{% endif %}" cx="{{ x }}" cy="118" r="9"/>{% endfor %}
+  {% for i in (0..10) %}<circle class="tf-atom tf-atom-back" cx="{{ i | times: 20 | plus: 20 }}" cy="136" r="9"/>{% endfor %}
+</svg>
+{% when "dehydrogenation" %}
+<svg class="theme-svg" viewBox="0 0 240 150" aria-hidden="true" focusable="false">
+  <defs><marker id="tf-head-dh" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L8 4 L0 8 z" class="tf-head"/></marker>
+  <marker id="tf-head-dh-a" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L8 4 L0 8 z" class="mi-accent"/></marker></defs>
+  <polygon class="mi-line" points="86,74 73,96.5 47,96.5 34,74 47,51.5 73,51.5"/>
+  <polygon class="mi-line" points="206,74 193,96.5 167,96.5 154,74 167,51.5 193,51.5"/>
+  <circle class="mi-line" cx="180" cy="74" r="14"/>
+  <line class="mi-accent-line" x1="96" y1="64" x2="144" y2="64" marker-end="url(#tf-head-dh-a)"/>
+  <line class="mi-line" x1="144" y1="86" x2="96" y2="86" marker-end="url(#tf-head-dh)"/>
+  <text class="mi-label tf-strong" x="120" y="56" text-anchor="middle">−H₂</text>
+  <text class="mi-label" x="120" y="102" text-anchor="middle">+H₂</text>
+  {% assign pairs = "108,30 128,20 138,36" | split: " " %}
+  {% for p in pairs %}{% assign xy = p | split: "," %}{% assign x2 = xy[0] | plus: 9 %}<line class="mi-accent-line" x1="{{ xy[0] }}" y1="{{ xy[1] }}" x2="{{ x2 }}" y2="{{ xy[1] }}"/><circle class="tf-h2" cx="{{ xy[0] }}" cy="{{ xy[1] }}" r="3.5"/><circle class="tf-h2" cx="{{ x2 }}" cy="{{ xy[1] }}" r="3.5"/>{% endfor %}
+  <text class="mi-label" x="60" y="122" text-anchor="middle">H-rich carrier</text>
+  <text class="mi-label" x="180" y="122" text-anchor="middle">H-lean carrier</text>
+  <rect class="mi-support" x="100" y="128" width="40" height="10"/>
+  <path class="mi-accent mi-edge" d="M108 128 a5 4.5 0 0 1 10 0 z"/><path class="mi-accent mi-edge" d="M122 128 a5 4.5 0 0 1 10 0 z"/>
+  <text class="mi-label" x="120" y="149" text-anchor="middle">catalyst</text>
+</svg>
+{% when "catalyst-families" %}
+<svg class="theme-svg" viewBox="0 0 240 150" aria-hidden="true" focusable="false">
+  {% assign oct = "64,62 57,79 40,86 23,79 16,62 23,45 40,38 57,45" | split: " " %}
+  <polygon class="mi-line" points="{{ oct | join: ' ' }}"/>
+  {% for p in oct %}{% assign xy = p | split: "," %}<circle class="tf-c" cx="{{ xy[0] }}" cy="{{ xy[1] }}" r="3.6"/>{% endfor %}
+  {% assign mids = "60.5,70.5 48.5,82.5 31.5,82.5 19.5,70.5 19.5,53.5 31.5,41.5 48.5,41.5 60.5,53.5" | split: " " %}
+  {% for p in mids %}{% assign xy = p | split: "," %}<circle class="tf-o-small" cx="{{ xy[0] }}" cy="{{ xy[1] }}" r="2.2"/>{% endfor %}
+  {% for r in (0..3) %}{% for c in (0..3) %}{% assign x = c | times: 13 | plus: 101 %}{% assign y = r | times: 13 | plus: 42 %}{% assign k = r | plus: c | modulo: 2 %}{% if k == 0 %}<circle class="tf-o" cx="{{ x }}" cy="{{ y }}" r="6"/>{% else %}<circle class="tf-c" cx="{{ x }}" cy="{{ y }}" r="3.8"/>{% endif %}{% endfor %}{% endfor %}
+  <rect class="mi-support" x="170" y="70" width="60" height="18"/>
+  <path class="mi-accent mi-edge" d="M176 70 a10 9 0 0 1 20 0 z"/><path class="mi-accent mi-edge" d="M204 70 a10 9 0 0 1 20 0 z"/>
+  <line class="tf-divider" x1="82" y1="30" x2="82" y2="108"/><line class="tf-divider" x1="158" y1="30" x2="158" y2="108"/>
+  <text class="mi-label" x="40" y="124" text-anchor="middle">zeolite</text>
+  <text class="mi-label" x="120" y="124" text-anchor="middle">metal oxide</text>
+  <text class="mi-label" x="200" y="124" text-anchor="middle">supported</text>
+  <text class="mi-label" x="200" y="137" text-anchor="middle">metal</text>
+</svg>
+{% when "descriptors" %}
+<svg class="theme-svg" viewBox="0 0 240 150" aria-hidden="true" focusable="false">
+  <path class="mi-axis" d="M30 12 V122 H226"/>
+  <line class="mi-accent-line" x1="40" y1="110" x2="218" y2="34"/>
+  {% assign pts = "50,101 70,97 90,85 112,81 134,68 156,62 180,48 202,44" | split: " " %}
+  {% for p in pts %}{% assign xy = p | split: "," %}<circle class="mi-point" cx="{{ xy[0] }}" cy="{{ xy[1] }}" r="3.4"/>{% endfor %}
+  <text class="mi-label" x="36" y="20">activation barrier</text>
+  <text class="mi-label" x="226" y="138" text-anchor="end">adsorption energy</text>
+</svg>
+{% endcase %}
