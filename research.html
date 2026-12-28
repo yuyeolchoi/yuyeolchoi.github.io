@@ -40,7 +40,13 @@ description: "Research overview and detailed research stories by Yuyeol Choi."
     <div class="theme-rows">
       {% for theme in site.data.research_themes %}
         <article class="research-theme" id="{{ theme.id }}">
-          <h2>{{ theme.title }}</h2>
+          <div class="theme-head">
+            <h2>{{ theme.title }}</h2>
+            <figure class="theme-figure">
+              {% include diagrams/theme-figure.html id=theme.id %}
+              <figcaption>{{ theme.figure_caption }}</figcaption>
+            </figure>
+          </div>
           <div>
             <p>{{ theme.description }}</p>
             <h3>Related publications</h3>
