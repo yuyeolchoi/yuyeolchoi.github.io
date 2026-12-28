@@ -46,7 +46,7 @@
       title: "Local LLM & offline retrieval"
       stack: ["Open WebUI", "Qdrant", "Ollama", "Docling"]
       body:
-        - "An NVFP4 inference server on Node 1 answers from an offline Qdrant index of about 88,000 chunks covering my paper library, computational-chemistry manuals and MLIP papers, and research notes. Retrieval uses bge-m3 embeddings and a reranker, and the assistant drafts DFT and MD inputs that I review before any job is submitted."
+        - "An NVFP4 inference server on Node 1 answers from an offline Qdrant index of my paper library, computational-chemistry manuals and MLIP papers, and research notes. Retrieval uses bge-m3 embeddings and a reranker, and the assistant drafts DFT and MD inputs that I review before any job is submitted."
   # Measured results, drawn as a two-panel inline SVG figure by assets/js/bench-figure.js.
   # Model labels are public names without variant suffixes.
   figure:
