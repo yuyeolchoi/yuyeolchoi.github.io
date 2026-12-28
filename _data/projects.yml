@@ -31,7 +31,7 @@
   source: ""
   summary: "A personal two-node cluster that I assembled myself from second-hand computers and workstation parts. It runs my DFT, MD and MLIP calculations and a local LLM stack for literature, analysis and writing, with retrieval kept entirely on local hardware."
   body:
-    - "Node 1 is the AI and control head: a Threadripper PRO 5955WX (16 cores, SMT off), 128 GB of ECC memory and an RTX PRO 4000 Blackwell (24 GB, 140 W). It serves the local LLM, Open WebUI, the Qdrant vector database, the embedding model, an analysis terminal and the dashboard. Node 2 is a dedicated compute worker: a Ryzen 9 5950X (16 cores, SMT off), 128 GB of memory and a TITAN V (12 GB, 7.5 TFLOPS FP64)."
+    - "Node 1 is the AI and control head: it serves the local LLM, Open WebUI, the Qdrant vector database, the embedding model, an analysis terminal and the dashboard, and runs the Slurm controller. Node 2 is a dedicated compute worker for CPU and GPU calculations."
     - "The nodes are joined by a direct Tailscale peer-to-peer link of about 3 ms. Each runs jobs from its own NVMe scratch, a lightweight sync CLI (n2-sync) moves inputs and results, and NAS Storage holds the long-term archive. When a Slurm job starts on Node 2, a Prolog script unloads the idle AI workers there, so the calculation gets all of the GPU memory."
     - "The cluster is not a one-off build: I keep it running and adjust it as the work demands. A web dashboard, written with an AI coding assistant, follows every Slurm job across CP2K, ORCA, Quantum ESPRESSO, LAMMPS and MLIP runs with live progress, an estimated finish time in KST and error watching. It also holds an interactive CP2K 2025.2 input simulator and .inp dissector (block-by-block syntax notes, a QE and VASP correspondence table, static preflight checks), the network topology with Tailscale device status, and a seven-tab operations handbook."
   # TODO(owner): add a sentence on a concrete modification made during operation
@@ -48,12 +48,12 @@
       stack: ["CP2K 2025.2", "ORCA 6.1", "Quantum ESPRESSO", "LAMMPS", "SIESTA", "xTB", "MACE-MPA-0", "UMA (FAIRChem)", "Sella"]
       body:
         - "A Python toolchain, listed below, takes a structure from bulk to a checked DFT input: it cuts slabs, symmetrises Tasker polar facets, assigns antiferromagnetic spins, finds adsorption sites, screens adsorbate orientations with MLIPs and writes CP2K or ORCA inputs with the electronic solver chosen for each case."
-        - "The slab builder has been checked on 95 facets of 20 oxides across five crystal systems, and every CP2K input passes a cp2k.psmp --check preflight before it is queued. FP64-heavy GPU work goes to Node 2, both nodes share one CPU queue of 32 cores, and CPU jobs on Node 2 run in pairs, one on each of the 5950X's two 8-core chiplets."
+        - "The slab builder has been checked on 95 facets of 20 oxides across five crystal systems, and every CP2K input passes a cp2k.psmp --check preflight before it is queued. FP64-heavy GPU work goes to Node 2, both nodes share one CPU queue, and CPU jobs on Node 2 run in pairs, each on its own chiplet."
     - id: "local-llm"
       title: "Local LLM inference and retrieval"
       stack: ["Open WebUI", "Qdrant", "Ollama (bge-m3)", "bge-reranker-v2-m3", "Docling", "ComfyUI"]
       body:
-        - "The inference server (Basalt) runs models in Blackwell-native NVFP4 on the single 24 GB GPU and spills to system memory where it helps: an elastic KV cache in int8 or fp8 of up to 256K tokens, with 32K resident on the GPU and the rest streamed from pinned RAM, PLE tables kept in RAM, and a prompt cache that serves a cached 3K-token system prompt in 0.13 s (23,753 tok/s)."
+        - "The inference server (Basalt) runs models in NVFP4 on Node 1's GPU and spills to system memory where it helps: an elastic KV cache in int8 or fp8 of up to 256K tokens, with 32K resident on the GPU and the rest streamed from pinned RAM, PLE tables kept in RAM, and a prompt cache that serves a cached 3K-token system prompt in 0.13 s (23,753 tok/s)."
         - "Behind it, a Qdrant database of about 87,700 chunks, held entirely offline, is split into four collections: my paper library (about 75,000 chunks), computational-chemistry documentation (10,046 chunks), lab notes and lab handoffs. The documentation collection holds the ORCA 6.1, Quantum ESPRESSO, CP2K 2025.2 and LAMMPS manuals, open-source computational-chemistry skills, the original papers of five MLIPs (MACE-MP-0 and MPA-0, MACE, OMat24, FAIRChem UMA, OC22) and my own protocols."
         - "The assistant also drafts DFT and MD inputs and submits Node 2 jobs through a whitelisted Slurm bridge, only after a dry run that I review. Its terminal (SpectroChemPy, pyGAPS, pybaselines, lmfit, Cantera, ASE, pymatgen) draws publication-resolution plots inline, and ComfyUI on Node 2 prototypes graphical abstracts."
   # Full-width rows of the toolchain, then the measured results, then the retrieval pipeline.
@@ -77,7 +77,7 @@
       text: "Climbing-image NEB paths from IDPP interpolation."
   tables:
     - title: "Local LLM inference, measured"
-      aside: "One 140 W, 24 GB GPU with 128 GB of ECC RAM · December 2026"
+      aside: "Measured on Node 1 · December 2026"
       columns:
         - { label: "Model" }
         - { label: "Context", num: true }
@@ -87,7 +87,7 @@
       rows:
         - ["qwen4-35b-a3b (35B MoE)", "256K", "263–299 tok/s", "97–200 ms", "Fast tool calls and everyday use"]
         - ["qwen4-35b-unbound (35B with PLE, 44 GB)", "256K", "241–270 tok/s", "188–206 ms", "Long-form and academic research"]
-        - ["qwen3.8-flash-next and -uncensored (176B MoE, 6B active, 123 GB)", "128K", "120–135 tok/s", "0.29–1.02 s", "Deep mechanistic reasoning and complex code design, with 80 of 125 GiB of RAM in use"]
+        - ["qwen3.8-flash-next and -uncensored (176B MoE, 6B active, 123 GB)", "128K", "120–135 tok/s", "0.29–1.02 s", "Deep mechanistic reasoning and complex code design"]
       caption: "A cached 3K-token system prompt is served in 0.13 s (23,753 tok/s)."
     - title: "Retrieval A/B benchmark"
       aside: "12 in-house questions on catalysis, CP2K and MLIPs"
