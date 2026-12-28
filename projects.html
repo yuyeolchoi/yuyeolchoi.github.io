@@ -91,6 +91,19 @@ description: "Research infrastructure and tools built by Yuyeol Choi."
             </section>
           {% endif %}
           {% if project.figure %}
+            {% if project.figure.collapsed %}
+            <details class="project-collapse project-diagram-wide project-section">
+              <summary>
+                <h3 class="project-diagram-title">{{ project.figure.title }}</h3>
+                {% if project.figure.aside %}<span class="project-diagram-aside">{{ project.figure.aside }}</span>{% endif %}
+                <span class="collapse-toggle" aria-hidden="true"></span>
+              </summary>
+              <figure class="project-figure">
+                {% include diagrams/bench-figure.html figure=project.figure %}
+                {% if project.figure.caption %}<figcaption>{{ project.figure.caption }}</figcaption>{% endif %}
+              </figure>
+            </details>
+            {% else %}
             <figure class="project-figure project-diagram-wide project-section">
               <div class="project-diagram-head">
                 <h3 class="project-diagram-title">{{ project.figure.title }}</h3>
@@ -99,6 +112,7 @@ description: "Research infrastructure and tools built by Yuyeol Choi."
               {% include diagrams/bench-figure.html figure=project.figure %}
               {% if project.figure.caption %}<figcaption>{{ project.figure.caption }}</figcaption>{% endif %}
             </figure>
+            {% endif %}
           {% endif %}
           {% for table in project.tables %}
             <figure class="project-figure project-diagram-wide project-section">
