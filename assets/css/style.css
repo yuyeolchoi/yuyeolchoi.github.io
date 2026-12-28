@@ -402,6 +402,13 @@ small, .meta, figcaption, th, label { font-size: var(--text-md); font-weight: 50
 .bench-key { flex: none; width: 1.5rem; height: 0.625rem; }
 .bench-key-range { background: var(--color-accent); }
 .bench-key-base { background: var(--color-paper-3); }
+.bench-legend-row { grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr)); margin-bottom: var(--space-md); }
+.bench-key-off, .bench-key-on { width: 0.625rem; border-radius: 50%; }
+.bench-key-off { background: var(--color-sheet); border: 1.5px solid var(--color-ink); }
+.bench-key-on { background: var(--color-accent); }
+.bench-key-ci { height: 0; border-top: 1.5px solid var(--color-ink); align-self: center; }
+.bench-key-chance { height: 0; border-top: 1.5px dashed var(--color-muted); align-self: center; }
+.bench-foot { margin: var(--space-sm) 0 0; font-size: var(--text-xs); color: var(--color-muted); max-width: none; }
 .bench-note { margin: 0 0 var(--space-md); font-size: var(--text-sm); color: var(--color-muted); max-width: none; }
 .bench-svg { display: block; width: 100%; overflow: visible; }
 .bench-fallback { margin: 0; padding-left: 1.1em; color: var(--color-ink-2); }
@@ -419,6 +426,10 @@ small, .meta, figcaption, th, label { font-size: var(--text-md); font-weight: 50
 .bf-line.bf-s2 { stroke: var(--color-ink); }
 .bf-dot.bf-s1 { fill: var(--color-accent); }
 .bf-dot.bf-s2 { fill: var(--color-ink); }
+.bf-ci { stroke: var(--color-ink); stroke-width: 1.5; }
+.bf-chance { stroke: var(--color-muted); stroke-width: 1.5; stroke-dasharray: 4 3; }
+.bf-pt-off { fill: var(--color-sheet); stroke: var(--color-ink); stroke-width: 1.5; }
+.bf-pt-on { fill: var(--color-accent); stroke: var(--color-accent); stroke-width: 1.5; }
 
 /* Prose */
 .prose { max-width: 65ch; }

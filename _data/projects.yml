@@ -51,26 +51,41 @@
   # Model labels are public names without variant suffixes.
   figure:
     title: "Local LLM performance"
-    aside: "Measured on Node 1 · December 2026"
-    caption: "A cached 3K-token system prompt returns in 0.13 s, and retrieval runs fully offline."
+    aside: "Measured December 2026"
+    caption: "Left: measured NVFP4 decode throughput on Node 1. Right: 100-question four-choice retrieval benchmark (chance 25%), cross-authored independently by Mistral-5-Nano from the offline ~88k-chunk Qdrant index (70 questions from distinct catalysis papers, 30 from computational-chemistry manuals and MLIP protocols; neither evaluated Qwen model was used in authoring). Enabling local retrieval (bge-m3, top-6 with source-diversity cap) lifted accuracy by +31.0 pp on Qwen3.8 176B MoE (62.0% to 93.0%; exact McNemar p = 3.7 × 10⁻⁸, 33 gained / 2 lost) and +29.0 pp on Qwen4 35B PLE (63.0% to 92.0%; p = 3.0 × 10⁻⁸, 30 gained / 1 lost). Error bars show 95% Wilson confidence intervals. With retrieval enabled, the 35B daily model matched the 176B flagship on papers (91.4%) at 5.6× lower time to first token (0.23 s vs 1.31 s)."
     throughput:
-      title: "Local inference throughput (tok/s)"
+      title: "Local inference throughput (Node 1, NVFP4)"
       legend:
         - { key: "range", text: "Measured range, lowest to highest tok/s (the number at the right)" }
         - { key: "base", text: "Up to the lowest measured rate" }
       note: "Under each model: context length and time to first token (TTFT)."
+      foot: "Long-form 256-token decode; cached 3K prompt served in 0.13 s."
       axis_max: 300
       rows:
         - { label: "Qwen4 35B MoE", context: "256K", min: 263, max: 299, ttft: "0.1–0.2 s" }
         - { label: "Qwen4 35B PLE", context: "256K", min: 241, max: 270, ttft: "0.2 s" }
-        - { label: "Qwen3.8-flash-next 176B MoE", context: "128K", min: 120, max: 135, ttft: "0.3–1.0 s" }
+        - { label: "Qwen3.8 176B MoE", context: "128K", min: 120, max: 135, ttft: "0.3–1.0 s" }
     accuracy:
-      title: "Domain RAG accuracy"
-      note: "Score on the same 12 in-house tasks as the documents given to retrieval grow, left to right. The figure after each model is its gain in percentage points (pp) from No RAG to the last stage."
-      stages: ["No RAG", "Base RAG", "+MLIP & protocol docs"]
+      title: "Offline RAG accuracy (n = 100, cross-authored)"
+      legend:
+        - { key: "off", text: "Retrieval off" }
+        - { key: "on", text: "Retrieval on" }
+        - { key: "ci", text: "95% Wilson confidence interval" }
+        - { key: "chance", text: "Chance (25%), four choices" }
+      chance: 25
       series:
-        - { label: "Qwen3.8-flash-next 176B MoE", values: [77.1, 85.4, 95.1], gain: "+18.0 pp" }
-        - { label: "Qwen4 35B PLE", values: [79.9, 88.2, 93.1], gain: "+13.2 pp" }
+        - label: "Qwen3.8 176B MoE"
+          gain: "+31.0 pp"
+          p: "p = 3.7 × 10⁻⁸"
+          rag_off: { pct: 62.0, k: 62, n: 100, lo: 52.2, hi: 70.9 }
+          rag_on: { pct: 93.0, k: 93, n: 100, lo: 86.3, hi: 96.6 }
+          breakdown: ["Papers (n=70) 58.6% → 91.4%", "Docs (n=30) 70.0% → 96.7%"]
+        - label: "Qwen4 35B PLE"
+          gain: "+29.0 pp"
+          p: "p = 3.0 × 10⁻⁸"
+          rag_off: { pct: 63.0, k: 63, n: 100, lo: 53.2, hi: 71.8 }
+          rag_on: { pct: 92.0, k: 92, n: 100, lo: 85.0, hi: 95.9 }
+          breakdown: ["Papers (n=70) 60.0% → 91.4%", "Docs (n=30) 70.0% → 93.3%"]
 
 - id: "spa2csv"
   title: "SPA to CSV converter"

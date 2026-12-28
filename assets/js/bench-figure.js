@@ -45,39 +45,45 @@
 
   function drawAccuracy(svg) {
     var d = data.accuracy, W = Math.max(280, svg.clientWidth || svg.parentNode.clientWidth);
-    var legendH = d.series.length * 22 + 10, left = 48, right = 46, top = legendH + 12, plotH = 170, bottom = 46;
-    var H = top + plotH + bottom, yMin = 70, yMax = 100;
-    clear(svg); svg.setAttribute("viewBox", "0 0 " + W + " " + H); svg.setAttribute("height", H);
-    var px = function (i) { return left + (i / (d.stages.length - 1)) * (W - left - right); };
-    var py = function (v) { return top + (1 - (v - yMin) / (yMax - yMin)) * plotH; };
-    [70, 80, 90, 100].forEach(function (t) {
-      node(svg, "line", { x1: left, x2: W - right, y1: py(t), y2: py(t), class: "bf-grid" });
-      node(svg, "text", { x: left - 8, y: py(t) + 4, class: "bf-tick", "text-anchor": "end" }, t + "%");
-    });
-    d.stages.forEach(function (s, i) {
-      var words = s.length > 12 ? [s.slice(0, s.indexOf(" ", 4)), s.slice(s.indexOf(" ", 4) + 1)] : [s];
-      words.forEach(function (w, j) {
-        node(svg, "text", { x: px(i), y: top + plotH + 22 + j * 16, class: "bf-sub", "text-anchor": i === 0 ? "start" : (i === d.stages.length - 1 ? "end" : "middle") }, w);
+    var left = 30, valueW = 52, plotR = W - valueW, top = 4, blockGap = 14, axisH = 30, bands = [];
+    var x = function (v) { return left + (v / 100) * (plotR - left); };
+    clear(svg);
+    var grid = node(svg, "g", {}), body = node(svg, "g", {});
+    var y = top;
+    d.series.forEach(function (s) {
+      var name = node(body, "text", { x: 0, y: y + 15, class: "bf-label" }, s.label);
+      var nx = 0 + (name.getComputedTextLength ? name.getComputedTextLength() : s.label.length * 8) + 8;
+      var gain = node(body, "text", { x: nx, y: y + 15, class: "bf-num bf-gain" }, s.gain);
+      var gx = nx + (gain.getComputedTextLength ? gain.getComputedTextLength() : 64) + 8;
+      var pText = node(body, "text", { x: gx, y: y + 15, class: "bf-sub" }, s.p);
+      var pw = pText.getComputedTextLength ? pText.getComputedTextLength() : 96;
+      var line = y + 33;
+      if (gx + pw > W) { pText.setAttribute("x", 0); pText.setAttribute("y", line); line += 18; }
+      s.breakdown.forEach(function (b) { node(body, "text", { x: 0, y: line, class: "bf-sub" }, b); line += 18; });
+      bands.push([line - 8, line + 4 + 22 + 8]);
+      [["off", "Off"], ["on", "On"]].forEach(function (r, i) {
+        var v = s["rag_" + r[0]], cy = line + 4 + i * 22;
+        node(body, "text", { x: 0, y: cy + 4, class: "bf-sub" }, r[1]);
+        node(body, "line", { x1: x(v.lo), x2: x(v.hi), y1: cy, y2: cy, class: "bf-ci" });
+        node(body, "line", { x1: x(v.lo), x2: x(v.lo), y1: cy - 5, y2: cy + 5, class: "bf-ci" });
+        node(body, "line", { x1: x(v.hi), x2: x(v.hi), y1: cy - 5, y2: cy + 5, class: "bf-ci" });
+        node(body, "circle", { cx: x(v.pct), cy: cy, r: 5, class: "bf-pt bf-pt-" + r[0] });
+        node(body, "text", { x: W, y: cy + 4, class: "bf-num" + (r[0] === "on" ? " bf-gain" : ""), "text-anchor": "end" }, v.pct.toFixed(1) + "%");
       });
+      y = line + 4 + 22 + 10 + blockGap;
     });
-    var cls = ["bf-s1", "bf-s2"];
-    d.series.forEach(function (s, k) {
-      var ly = 14 + k * 22;
-      marker(svg, k, 6, ly - 4, cls[k]);
-      node(svg, "text", { x: 18, y: ly, class: "bf-label" }, s.label);
-      var lbl = svg.lastChild, lw = lbl.getComputedTextLength ? lbl.getComputedTextLength() : s.label.length * 8;
-      node(svg, "text", { x: 18 + lw + 8, y: ly, class: "bf-num bf-gain" }, s.gain);
-      node(svg, "polyline", { points: s.values.map(function (v, i) { return px(i) + "," + py(v); }).join(" "), class: "bf-line " + cls[k] });
+    var plotBottom = y - blockGap;
+    bands.forEach(function (b) {
+      [0, 50, 75, 100].forEach(function (t) { node(grid, "line", { x1: x(t), x2: x(t), y1: b[0], y2: b[1], class: "bf-grid" }); });
+      node(grid, "line", { x1: x(d.chance), x2: x(d.chance), y1: b[0], y2: b[1], class: "bf-chance" });
     });
-    d.stages.forEach(function (_, i) {
-      var vals = d.series.map(function (s) { return s.values[i]; });
-      d.series.forEach(function (s, k) {
-        var v = s.values[i], higher = v >= Math.max.apply(null, vals);
-        marker(svg, k, px(i), py(v), cls[k]);
-        var anchor = i === 0 ? "start" : (i === d.stages.length - 1 ? "end" : "middle");
-        node(svg, "text", { x: px(i) + (i === 0 ? 8 : i === d.stages.length - 1 ? -8 : 0), y: py(v) + (higher ? -14 : 22), class: "bf-num bf-val", "text-anchor": anchor }, v.toFixed(1) + "%");
-      });
+    node(grid, "line", { x1: left, x2: plotR, y1: plotBottom, y2: plotBottom, class: "bf-grid" });
+    [0, 50, 75, 100].forEach(function (t) {
+      node(grid, "text", { x: x(t), y: plotBottom + 18, class: "bf-tick", "text-anchor": t === 0 ? "start" : "middle" }, t + "%");
     });
+    node(grid, "text", { x: x(d.chance), y: plotBottom + 18, class: "bf-sub bf-chance-label", "text-anchor": "middle" }, "Chance (" + d.chance + "%)");
+    var H = plotBottom + axisH;
+    svg.setAttribute("viewBox", "0 0 " + W + " " + H); svg.setAttribute("height", H);
   }
 
   function marker(svg, k, x, y, c) {
