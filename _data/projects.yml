@@ -52,7 +52,7 @@
   figure:
     title: "Local LLM performance"
     aside: "Measured on Node 1 · December 2026"
-    caption: "A cached 3K-token system prompt returns in 0.13 s, and retrieval runs offline over a Qdrant index of about 88,000 chunks."
+    caption: "A cached 3K-token system prompt returns in 0.13 s, and retrieval runs fully offline."
     throughput:
       title: "Local inference throughput (tok/s)"
       axis_max: 300
