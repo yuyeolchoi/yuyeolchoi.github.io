@@ -51,6 +51,8 @@
   # Model labels are public names without variant suffixes.
   figure:
     title: "Local LLM performance"
+    # Shown closed; the reader opens it to see the charts.
+    collapsed: true
     aside: "Measured December 2026"
     caption: "Left: measured local decode throughput on Node 1. Right: automated in-house retrieval check (n = 100 four-choice items, chance 25%), cross-authored by Mistral-5-Nano from the offline ~88k-chunk Qdrant index (70 from distinct catalysis papers, 30 from computational-chemistry manuals and MLIP protocols; neither evaluated Qwen model was used in authoring). Question-only local retrieval (bge-m3, top-6 with source-diversity cap) raised accuracy by +33.0 pp on Qwen3.8 176B MoE (62.0% to 95.0%; exact McNemar p = 2.1 × 10⁻⁹, 34 gained / 1 lost) and +29.0 pp on Qwen4 35B PLE (63.0% to 92.0%; p = 1.3 × 10⁻⁷, 31 gained / 2 lost; 5.7× lower time to first token, 0.22 s vs 1.26 s). Error bars show 95% Wilson intervals. Because items are automated single-passage factoids without full manual audit, these scores check single-document lookup rather than multi-paper synthesis."
     throughput:

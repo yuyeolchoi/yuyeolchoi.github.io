@@ -103,6 +103,10 @@
     });
   });
   svgs.forEach(function (svg) { benchObserver.observe(svg); });
+  // A closed <details> gives the charts no width; draw them again when it opens.
+  document.querySelectorAll("details.project-collapse").forEach(function (d) {
+    d.addEventListener("toggle", function () { if (d.open) drawAll(); });
+  });
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(drawAll);
   drawAll();
 })();
