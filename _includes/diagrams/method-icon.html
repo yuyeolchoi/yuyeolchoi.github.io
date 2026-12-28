@@ -1,0 +1,53 @@
+{% comment %}
+  Line drawings for the four Research workflow steps. Decorative: the step text
+  says the same thing, so each drawing is hidden from screen readers.
+{% endcomment %}
+{% case include.name %}
+{% when "make" %}
+<svg class="method-icon" viewBox="0 0 160 96" aria-hidden="true" focusable="false">
+  <defs><marker id="mi-head-make" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L8 4 L0 8 z" class="mi-accent"/></marker></defs>
+  <line class="mi-accent-line mi-dash" x1="44" y1="8" x2="44" y2="40" marker-end="url(#mi-head-make)"/>
+  <line class="mi-accent-line mi-dash" x1="80" y1="8" x2="80" y2="42" marker-end="url(#mi-head-make)"/>
+  <line class="mi-accent-line mi-dash" x1="118" y1="8" x2="118" y2="40" marker-end="url(#mi-head-make)"/>
+  <rect class="mi-support" x="14" y="62" width="132" height="22"/>
+  {% for x in (0..8) %}<circle class="mi-dot" cx="{{ x | times: 14 | plus: 24 }}" cy="69" r="1.6"/>{% endfor %}
+  {% for x in (0..7) %}<circle class="mi-dot" cx="{{ x | times: 14 | plus: 31 }}" cy="77" r="1.6"/>{% endfor %}
+  <path class="mi-accent mi-edge" d="M30 62 a14 12 0 0 1 28 0 z"/>
+  <path class="mi-accent mi-edge" d="M68 62 a12 10 0 0 1 24 0 z"/>
+  <path class="mi-accent mi-edge" d="M104 62 a14 12 0 0 1 28 0 z"/>
+</svg>
+{% when "measure" %}
+<svg class="method-icon" viewBox="0 0 160 96" aria-hidden="true" focusable="false">
+  <path class="mi-axis" d="M22 8 V80 H150"/>
+  <polyline class="mi-accent-line" points="26,76 36,56 48,40 62,32 80,28 100,27 120,27 142,26"/>
+  {% assign pts = "26,76 36,56 48,40 62,32 80,28 100,27 120,27 142,26" | split: " " %}
+  {% for p in pts %}{% assign xy = p | split: "," %}<circle class="mi-point mi-point-accent" cx="{{ xy[0] }}" cy="{{ xy[1] }}" r="2.6"/>{% endfor %}
+  <text class="mi-label" x="27" y="16">conversion</text>
+  <text class="mi-label" x="150" y="93" text-anchor="end">time on stream</text>
+</svg>
+{% when "explain" %}
+<svg class="method-icon" viewBox="0 0 160 96" aria-hidden="true" focusable="false">
+  <path class="mi-axis" d="M14 8 V86"/>
+  <line class="mi-axis mi-dash" x1="20" y1="44" x2="150" y2="44"/>
+  <path class="mi-accent-line" d="M20 44 H34 C46 44 48 18 58 18 C68 18 70 60 82 60 H90 C100 60 102 36 110 36 C118 36 122 74 132 74 H148"/>
+  <circle class="mi-accent" cx="58" cy="18" r="3"/>
+  <circle class="mi-accent" cx="110" cy="36" r="3"/>
+  <text class="mi-label" x="58" y="11" text-anchor="middle">TS</text>
+  <text class="mi-label" x="18" y="16">E</text>
+  <text class="mi-label" x="150" y="93" text-anchor="end">reaction coordinate</text>
+</svg>
+{% when "refine" %}
+<svg class="method-icon" viewBox="0 0 160 96" aria-hidden="true" focusable="false">
+  <defs><marker id="mi-head-refine" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L8 4 L0 8 z" class="mi-accent"/></marker></defs>
+  <path class="mi-axis" d="M22 8 V80 H150"/>
+  <path class="mi-line" d="M30 74 L84 20 L140 72"/>
+  <circle class="mi-point" cx="40" cy="64" r="3"/>
+  <circle class="mi-point" cx="56" cy="48" r="3"/>
+  <circle class="mi-point" cx="112" cy="46" r="3"/>
+  <circle class="mi-point" cx="128" cy="61" r="3"/>
+  <path class="mi-accent-line mi-dash" d="M50 40 Q56 24 72 20" marker-end="url(#mi-head-refine)"/>
+  <circle class="mi-accent" cx="82" cy="22" r="4"/>
+  <text class="mi-label" x="150" y="16" text-anchor="end">activity</text>
+  <text class="mi-label" x="150" y="93" text-anchor="end">descriptor</text>
+</svg>
+{% endcase %}

@@ -23,12 +23,14 @@ description: "Research overview and detailed research stories by Yuyeol Choi."
     <ol class="method-loop" aria-label="Research workflow: {% for step in method.steps %}{{ step.title }}{% unless forloop.last %}, then {% endunless %}{% endfor %}. {{ method.loop }}">
       {% for step in method.steps %}
         <li class="method-step">
-          <h3>{{ step.title }}</h3>
+          {% include diagrams/method-icon.html name=step.icon %}
+          <h3><span class="method-num">{{ forloop.index | prepend: "0" }}</span>{{ step.title }}</h3>
           <p>{{ step.text }}</p>
           <p class="method-themes">{% for tid in step.themes %}{% assign th = site.data.research_themes | where: "id", tid | first %}<a href="#{{ th.id }}">{{ th.short }}</a>{% unless forloop.last %}&nbsp;· {% endunless %}{% endfor %}</p>
         </li>
       {% endfor %}
     </ol>
+    <div class="method-return-arrow" aria-hidden="true"><span>{{ method.loop }}</span></div>
     <p class="method-return">{{ method.loop }}</p>
   </div>
 </section>
