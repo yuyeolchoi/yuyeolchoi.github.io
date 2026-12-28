@@ -46,7 +46,7 @@
       title: "Local LLM & offline retrieval"
       stack: ["Open WebUI", "Qdrant", "Ollama", "Docling"]
       body:
-        - "An NVFP4 inference server on Node 1 answers from an offline Qdrant index of my paper library, computational-chemistry manuals and MLIP papers, and research notes. Retrieval uses bge-m3 embeddings and a reranker."
+        - "A local inference server on Node 1 answers from an offline Qdrant index of my paper library, computational-chemistry manuals and MLIP papers, and research notes. Retrieval uses bge-m3 embeddings and a reranker."
   # Measured results, drawn as a two-panel inline SVG figure by assets/js/bench-figure.js.
   # Model labels are public names without variant suffixes.
   figure:
@@ -54,7 +54,7 @@
     aside: "Measured December 2026"
     caption: "Left: measured decode throughput on Node 1. Right: 100-question four-choice retrieval benchmark (chance 25%), cross-authored independently by Mistral-5-Nano from the offline ~88k-chunk Qdrant index (70 questions from distinct catalysis papers, 30 from computational-chemistry manuals and MLIP protocols; neither evaluated Qwen model was used in authoring). Enabling local retrieval (bge-m3, top-6 with source-diversity cap) lifted accuracy by +31.0 pp on Qwen3.8 176B MoE (62.0% to 93.0%; exact McNemar p = 3.7 × 10⁻⁸, 33 gained / 2 lost) and +29.0 pp on Qwen4 35B PLE (63.0% to 92.0%; p = 3.0 × 10⁻⁸, 30 gained / 1 lost). Error bars show 95% Wilson confidence intervals. With retrieval enabled, the 35B daily model matched the 176B flagship on papers (91.4%) at 5.6× lower time to first token (0.23 s vs 1.31 s)."
     throughput:
-      title: "Local inference throughput (Node 1, NVFP4)"
+      title: "Local inference throughput (Node 1)"
       legend:
         - { key: "range", text: "Measured range, lowest to highest tok/s (the number at the right)" }
         - { key: "base", text: "Up to the lowest measured rate" }
