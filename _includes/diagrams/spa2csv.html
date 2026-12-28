@@ -4,17 +4,20 @@
 {% endcomment %}
 <div class="flow-diagram" role="group" aria-label="Before, in OMNIC: open one spectrum, export it as CSV, name and save it, and repeat by hand for every spectrum in the series. After, in spa2csv: load the folder and press Start, and every spectrum is written as a CSV beside its source in one pass.">
   <p class="flow-title">Before, in OMNIC: one spectrum at a time</p>
-  <ol class="flow">
-    <li>Open one spectrum</li>
-    <li>Export as CSV</li>
-    <li>Name it and save</li>
-    <li class="flow-plain">1 CSV</li>
-  </ol>
+  <div class="flow-loop">
+    <ol class="flow">
+      <li>{% include diagrams/glyph.html name="spectrum" %}Open one spectrum</li>
+      <li>Export as CSV</li>
+      <li>Name it and save</li>
+      <li class="flow-plain">{% include diagrams/glyph.html name="csv" %}1 CSV</li>
+    </ol>
+    <div class="flow-loop-arrow" aria-hidden="true"><span>Repeated by hand for every spectrum in the series</span></div>
+  </div>
   <p class="flow-note">Repeated by hand for every spectrum in the series.</p>
   <p class="flow-title">After, in spa2csv: one pass</p>
   <ol class="flow">
-    <li>Load Folder</li>
+    <li>{% include diagrams/glyph.html name="folder" %}Load Folder</li>
     <li>Start</li>
-    <li class="flow-result">Every spectrum as CSV, beside its source</li>
+    <li class="flow-result">{% include diagrams/glyph.html name="csv-stack" %}Every spectrum as CSV, beside its source</li>
   </ol>
 </div>

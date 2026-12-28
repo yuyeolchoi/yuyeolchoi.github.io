@@ -393,6 +393,48 @@ small, .meta, figcaption, th, label { font-size: var(--text-md); font-weight: 50
   .cluster-diagram .cl-box.cl-nas::after { left: 78%; }
 }
 
+/* Drawn glyphs, bolder connectors and labelled links for the Projects diagrams */
+.glyph { flex: 0 0 auto; width: 2.75rem; height: 2rem; }
+.glyph-sm { display: inline-block; width: 1.5rem; height: 1.5rem; margin-right: var(--space-xs); vertical-align: -0.4rem; }
+.glyph-wide { width: 2.4rem; }
+.flow li:has(> .glyph-sm) { display: flex; align-items: center; }
+@media (max-width: 60rem) { .flow .flow-plain:has(> .glyph-sm) { justify-content: center; } }
+.g-line { fill: none; stroke: var(--color-ink); stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+.g-back { fill: var(--color-sheet); stroke: var(--color-muted); }
+.g-front { fill: var(--color-sheet); }
+.g-accent { fill: var(--color-accent); }
+.g-accent-line { fill: none; stroke: var(--color-accent); stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+.cl-title { display: flex; align-items: center; gap: var(--space-sm); margin-bottom: var(--space-2xs); }
+.cl-title strong { margin-bottom: 0; }
+.cl-box .cl-wire { position: absolute; z-index: 1; margin: 0; font-family: var(--font-display); font-weight: 500; font-size: 0.75rem; letter-spacing: 0.02em; line-height: 1; color: var(--color-ink-2); white-space: nowrap; }
+.cl-box + .cl-box::before { width: var(--rule-bar); height: calc(var(--space-xl) - 8px); background: var(--color-ink-2); transform: translateX(-50%); }
+.cl-box + .cl-box::after { top: -9px; border-left-width: 5px; border-right-width: 5px; border-top: 8px solid var(--color-ink-2); }
+.cl-shared::before, .cl-shared::after { width: var(--rule-bar) !important; background: repeating-linear-gradient(to bottom, var(--color-accent) 0 4px, transparent 4px 8px) !important; }
+@media (max-width: 60rem) {
+  .cl-box .cl-wire { left: calc(50% + var(--space-sm)); top: calc(-1 * var(--space-lg) / 2 - 0.375rem); }
+  .cluster-diagram .cl-box + .cl-box::before { top: calc(-1 * var(--space-lg)); height: calc(var(--space-lg) - 8px); }
+}
+@media (min-width: 60rem) {
+  .cl-box .cl-wire { left: calc(-1 * var(--space-2xl)); width: calc(var(--space-2xl) - 4px); top: calc(var(--space-xl) - 1.15rem); text-align: center; }
+  .cluster-diagram .cl-box.cl-head::before, .cluster-diagram .cl-box.cl-node2::before { width: calc(var(--space-2xl) - 8px); height: var(--rule-bar); transform: translateY(-50%); }
+  .cluster-diagram .cl-box.cl-head::after, .cluster-diagram .cl-box.cl-node2::after { left: -9px; border-top-width: 5px; border-bottom-width: 5px; border-left: 8px solid var(--color-ink-2); }
+  .cluster-diagram .cl-box.cl-nas::before, .cluster-diagram .cl-box.cl-nas::after { width: var(--rule-bar); background: repeating-linear-gradient(to bottom, var(--color-accent) 0 5px, transparent 5px 9px); }
+}
+.flow li + li::before { height: var(--rule-bar); width: calc(var(--space-xl) - 8px); background: var(--color-ink-2); transform: translateY(-50%); }
+.flow li + li::after { left: -9px; border-top-width: 5px; border-bottom-width: 5px; border-left: 8px solid var(--color-ink-2); }
+.flow-loop-arrow { display: none; }
+@media (max-width: 60rem) {
+  .flow li + li::before { width: var(--rule-bar); height: calc(var(--space-lg) - 8px); transform: translateX(-50%); }
+  .flow li + li::after { top: -9px; left: 50%; border-left: 5px solid transparent; border-right: 5px solid transparent; border-top: 8px solid var(--color-ink-2); }
+}
+@media (min-width: 60.01rem) {
+  .flow-loop { justify-self: start; width: max-content; max-width: 100%; }
+  .flow-loop-arrow { display: block; position: relative; height: var(--space-lg); margin: 0 1.5rem var(--space-lg) 1.75rem; border: var(--rule-bar) dashed var(--color-ink-2); border-top: 0; }
+  .flow-loop-arrow::before { content: ""; position: absolute; top: 0; left: calc(var(--rule-bar) / -2); transform: translateX(-50%); border-left: 5px solid transparent; border-right: 5px solid transparent; border-bottom: 8px solid var(--color-ink-2); }
+  .flow-loop-arrow span { position: absolute; left: 50%; bottom: 0; transform: translate(-50%, 50%); padding: 0 var(--space-sm); background: var(--color-paper); color: var(--color-ink-2); font-size: var(--text-sm); white-space: nowrap; }
+  .flow-loop + .flow-note { display: none; }
+}
+
 /* Two uses of one cluster, side by side */
 .project-tracks { grid-column: 1 / -1; display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-xl) var(--space-2xl); margin-top: var(--space-lg); }
 .track { padding-top: var(--space-md); border-top: var(--rule-bar) solid var(--color-ink); scroll-margin-top: var(--space-3xl); }
