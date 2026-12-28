@@ -37,7 +37,7 @@ description: "Academic profile, research interests, and selected publications."
 </section>
 
 {% assign home = site.data.home %}
-{% if home.diptych and home.diptych.size > 0 %}
+{% if home.show_diptych and home.diptych and home.diptych.size > 0 %}
 <section class="hero-diptych" aria-label="Experimental and computational work">
   <div class="container">
     <div class="diptych-grid">
@@ -58,7 +58,7 @@ description: "Academic profile, research interests, and selected publications."
 </section>
 {% endif %}
 
-{% if home.metrics and home.metrics.size > 0 %}
+{% if home.show_metrics and home.metrics and home.metrics.size > 0 %}
 <section class="metrics-strip" aria-label="Key figures">
   <div class="container">
     <dl class="metrics-grid">

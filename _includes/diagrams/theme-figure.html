@@ -62,11 +62,23 @@
 </svg>
 {% when "descriptors" %}
 <svg class="theme-svg" viewBox="0 0 240 150" aria-hidden="true" focusable="false">
-  <path class="mi-axis" d="M30 12 V122 H226"/>
-  <line class="mi-accent-line" x1="40" y1="110" x2="218" y2="34"/>
-  {% assign pts = "50,101 70,97 90,85 112,81 134,68 156,62 180,48 202,44" | split: " " %}
-  {% for p in pts %}{% assign xy = p | split: "," %}<circle class="mi-point" cx="{{ xy[0] }}" cy="{{ xy[1] }}" r="3.4"/>{% endfor %}
-  <text class="mi-label" x="36" y="20">activation barrier</text>
-  <text class="mi-label" x="226" y="138" text-anchor="end">adsorption energy</text>
+  <defs><marker id="tf-head-ds" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0 L8 4 L0 8 z" class="mi-accent"/></marker></defs>
+  {% for i in (0..6) %}<circle class="tf-atom" cx="{{ i | times: 14 | plus: 14 }}" cy="116" r="7"/>{% endfor %}
+  {% for i in (0..5) %}<circle class="tf-atom tf-atom-back" cx="{{ i | times: 14 | plus: 21 }}" cy="129" r="7"/>{% endfor %}
+  <circle class="tf-site" cx="40" cy="102" r="7"/><circle class="tf-site" cx="54" cy="102" r="7"/><circle class="tf-site" cx="47" cy="90" r="7"/>
+  <line class="mi-accent-line mi-dash" x1="68" y1="73" x2="59" y2="95"/>
+  <line class="mi-line" x1="70" y1="54" x2="70" y2="66"/>
+  <circle class="tf-o" cx="70" cy="50" r="5.5"/><circle class="tf-c" cx="70" cy="69" r="5.5"/>
+  <text class="mi-label tf-strong" x="76" y="90">E<tspan class="tf-sub" dy="3">ads</tspan></text>
+  <line class="tf-divider" x1="116" y1="20" x2="116" y2="128"/>
+  <path class="mi-axis" d="M128 18 V128"/>
+  <line class="mi-axis mi-dash" x1="146" y1="40" x2="184" y2="40"/>
+  <path class="mi-line" d="M134 92 H148 C164 92 170 40 184 40 C196 40 200 108 212 108 H232"/>
+  <circle class="mi-accent" cx="184" cy="40" r="3"/>
+  <line class="mi-accent-line" x1="146" y1="89" x2="146" y2="44" marker-start="url(#tf-head-ds)" marker-end="url(#tf-head-ds)"/>
+  <text class="mi-label tf-strong" x="146" y="34" text-anchor="middle">ΔE‡</text>
+  <text class="mi-label" x="184" y="30" text-anchor="middle">TS</text>
+  <text class="mi-label" x="58" y="146" text-anchor="middle">adsorption</text>
+  <text class="mi-label" x="180" y="146" text-anchor="middle">reaction barrier</text>
 </svg>
 {% endcase %}
