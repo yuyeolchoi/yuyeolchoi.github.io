@@ -135,4 +135,4 @@ description: "Research infrastructure and tools built by Yuyeol Choi."
 </section>
 
 {% assign has_figure = site.data.projects | where_exp: "p", "p.figure" %}
-{% if has_figure.size > 0 %}<script src="{{ '/assets/js/bench-figure.js' | relative_url }}" defer></script>{% endif %}
+{% if has_figure.size > 0 %}<script src="{{ '/assets/js/bench-figure.js' | relative_url }}?v={{ site.time | date: '%s' }}" defer></script>{% endif %}
