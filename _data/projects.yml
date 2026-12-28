@@ -39,9 +39,9 @@
   tracks:
     - id: "calculations"
       title: "Computational catalysis"
-      stack: ["CP2K", "ORCA", "Quantum ESPRESSO", "LAMMPS", "SIESTA", "xTB", "MACE", "UMA"]
+      stack: ["CP2K", "ORCA", "Quantum ESPRESSO", "LAMMPS", "MLIPs"]
       body:
-        - "A Python toolchain takes a structure from bulk to a checked DFT input: it cuts slabs, symmetrises Tasker polar facets, sets up antiferromagnetic spins, pre-screens adsorbates with MLIPs (MACE, UMA) and automates CP2K and ORCA inputs, adsorption free energies and NEB paths. It has been verified on 95 facets of 20 oxides, and GPU-heavy runs go to Node 2."
+        - "My own Python toolchain automates the route from a bulk structure to checked surface and adsorption calculations, with machine-learning potentials screening candidates before DFT. It has been tested on 95 facets of 20 oxides."
     - id: "local-llm"
       title: "Local LLM & offline retrieval"
       stack: ["Open WebUI", "Qdrant", "Ollama", "Docling"]
