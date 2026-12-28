@@ -65,7 +65,7 @@
         - { label: "Qwen4 35B PLE", context: "256K", min: 241, max: 270, ttft: "0.2 s" }
         - { label: "Qwen3.8-flash-next 176B MoE", context: "128K", min: 120, max: 135, ttft: "0.3–1.0 s" }
     accuracy:
-      title: "Domain RAG accuracy (12 catalysts & CP2K tasks)"
+      title: "Domain RAG accuracy"
       note: "Score on the same 12 in-house tasks as the documents given to retrieval grow, left to right. The figure after each model is its gain in percentage points (pp) from No RAG to the last stage."
       stages: ["No RAG", "Base RAG", "+MLIP & protocol docs"]
       series:
