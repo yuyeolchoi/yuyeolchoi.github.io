@@ -11,12 +11,13 @@
     {% if f.throughput.note %}<p class="bench-note">{{ f.throughput.note }}</p>{% endif %}
     <svg class="bench-svg" data-chart="throughput" role="img" aria-labelledby="bench-throughput-title bench-throughput-desc"><desc id="bench-throughput-desc">{% for r in f.throughput.rows %}{{ r.label }}, {{ r.context }} context: {{ r.min }} to {{ r.max }} tokens per second, time to first token {{ r.ttft }}. {% endfor %}</desc></svg>
     <noscript><ul class="bench-fallback">{% for r in f.throughput.rows %}<li>{{ r.label }} ({{ r.context }}): {{ r.min }}–{{ r.max }} tok/s, TTFT {{ r.ttft }}</li>{% endfor %}</ul></noscript>
+    {% if f.throughput.foot %}<p class="bench-foot">{{ f.throughput.foot }}</p>{% endif %}
   </section>
   <section class="bench-panel">
     <h4 class="bench-title" id="bench-accuracy-title">{{ f.accuracy.title }}</h4>
-    {% if f.accuracy.note %}<p class="bench-note">{{ f.accuracy.note }}</p>{% endif %}
-    <svg class="bench-svg" data-chart="accuracy" role="img" aria-labelledby="bench-accuracy-title bench-accuracy-desc"><desc id="bench-accuracy-desc">{% for s in f.accuracy.series %}{{ s.label }}: {% for v in s.values %}{{ f.accuracy.stages[forloop.index0] }} {{ v }}%{% unless forloop.last %}, {% endunless %}{% endfor %} ({{ s.gain }}). {% endfor %}</desc></svg>
-    <noscript><ul class="bench-fallback">{% for s in f.accuracy.series %}<li>{{ s.label }}: {{ s.values | join: "% → " }}% ({{ s.gain }})</li>{% endfor %}</ul></noscript>
+    <ul class="bench-legend bench-legend-row">{% for l in f.accuracy.legend %}<li><span class="bench-key bench-key-{{ l.key }}" aria-hidden="true"></span>{{ l.text }}</li>{% endfor %}</ul>
+    <svg class="bench-svg" data-chart="accuracy" role="img" aria-labelledby="bench-accuracy-title bench-accuracy-desc"><desc id="bench-accuracy-desc">{% for s in f.accuracy.series %}{{ s.label }}: retrieval off {{ s.rag_off.pct }}% ({{ s.rag_off.k }}/{{ s.rag_off.n }}, 95% CI {{ s.rag_off.lo }}–{{ s.rag_off.hi }}%), retrieval on {{ s.rag_on.pct }}% ({{ s.rag_on.k }}/{{ s.rag_on.n }}, 95% CI {{ s.rag_on.lo }}–{{ s.rag_on.hi }}%), {{ s.gain }}, {{ s.p }}; {{ s.breakdown | join: "; " }}. {% endfor %}Chance is {{ f.accuracy.chance }}%.</desc></svg>
+    <noscript><ul class="bench-fallback">{% for s in f.accuracy.series %}<li>{{ s.label }}: {{ s.rag_off.pct }}% → {{ s.rag_on.pct }}% ({{ s.gain }}, {{ s.p }})</li>{% endfor %}</ul></noscript>
   </section>
   <script type="application/json" id="bench-data">{{ f | jsonify }}</script>
 </div>
