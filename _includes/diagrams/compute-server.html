@@ -3,7 +3,7 @@
   phone. Node 1 is the AI and control head, Node 2 the GPU and CPU compute
   worker, NAS Storage the archive. No hostnames, addresses, ports or paths.
 {% endcomment %}
-<div class="cluster-diagram" role="group" aria-label="Cluster layout: a laptop reaches Node 1 over Tailscale. Node 1, the AI and control head, runs the Slurm controller, the monitoring dashboard, CPU jobs and the local LLM. Node 2, the GPU and CPU compute worker, runs CP2K, LAMMPS, MLIP and Sella jobs and helper retrieval tasks when idle. NAS Storage keeps the long-term archive for both nodes.">
+<div class="cluster-diagram" role="group" aria-label="Cluster layout: a laptop reaches Node 1 over Tailscale. Node 1, the AI and control head, runs the Slurm controller, the monitoring dashboard, CPU jobs and the local LLM. Node 2, the GPU and CPU compute worker, runs CP2K, LAMMPS and MLIP jobs and helper retrieval tasks when idle. NAS Storage keeps the long-term archive for both nodes.">
   <div class="cl-box cl-access">
     <strong>Access</strong>
     <p>Laptop or workstation, anywhere</p>
@@ -28,7 +28,7 @@
     <div class="cl-groups">
       <div class="cl-group">
         <em>Calculations</em>
-        <span>CP2K, LAMMPS, MLIP and Sella GPU runs; CPU jobs</span>
+        <span>CP2K, LAMMPS and MLIP GPU runs; CPU jobs</span>
       </div>
       <div class="cl-group">
         <em>Helper tasks</em>

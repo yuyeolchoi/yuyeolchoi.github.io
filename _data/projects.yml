@@ -39,7 +39,7 @@
   tracks:
     - id: "calculations"
       title: "Computational catalysis"
-      stack: ["CP2K", "ORCA", "Quantum ESPRESSO", "LAMMPS", "SIESTA", "xTB", "MACE", "UMA", "Sella"]
+      stack: ["CP2K", "ORCA", "Quantum ESPRESSO", "LAMMPS", "SIESTA", "xTB", "MACE", "UMA"]
       body:
         - "A Python toolchain takes a structure from bulk to a checked DFT input: it cuts slabs, symmetrises Tasker polar facets, sets up antiferromagnetic spins, pre-screens adsorbates with MLIPs (MACE, UMA) and automates CP2K and ORCA inputs, adsorption free energies and NEB paths. It has been verified on 95 facets of 20 oxides, and GPU-heavy runs go to Node 2."
     - id: "local-llm"
@@ -63,13 +63,13 @@
       rows:
         - { label: "Qwen4 35B MoE", context: "256K", min: 263, max: 299, ttft: "0.1–0.2 s" }
         - { label: "Qwen4 35B PLE", context: "256K", min: 241, max: 270, ttft: "0.2 s" }
-        - { label: "Qwen3.8 176B MoE", context: "128K", min: 120, max: 135, ttft: "0.3–1.0 s" }
+        - { label: "Qwen3.8-flash-next 176B MoE", context: "128K", min: 120, max: 135, ttft: "0.3–1.0 s" }
     accuracy:
       title: "Domain RAG accuracy (12 catalysis & CP2K tasks)"
       note: "Score on the same 12 in-house tasks as the documents given to retrieval grow, left to right. The figure after each model is its gain in percentage points (pp) from No RAG to the last stage."
       stages: ["No RAG", "Base RAG", "+MLIP & protocol docs"]
       series:
-        - { label: "Qwen3.8 176B MoE", values: [77.1, 85.4, 95.1], gain: "+18.0 pp" }
+        - { label: "Qwen3.8-flash-next 176B MoE", values: [77.1, 85.4, 95.1], gain: "+18.0 pp" }
         - { label: "Qwen4 35B PLE", values: [79.9, 88.2, 93.1], gain: "+13.2 pp" }
 
 - id: "spa2csv"
