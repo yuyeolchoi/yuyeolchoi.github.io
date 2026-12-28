@@ -1,0 +1,37 @@
+# Home page blocks below the hero. Bracketed values are placeholders the owner
+# has not confirmed yet: replace them with real values, never invented ones.
+
+# Availability row in the hero facts table. Leave empty to hide the row.
+# Example: "Open to Postdoc / R&D roles starting [YYYY.MM]"
+availability: ""
+
+# Experimental x DFT diptych. Put each image file at the path given; until a
+# file exists there, the page shows an empty frame of the same size instead
+# of a broken image. lab_filter: false turns off the muted colour correction
+# on the experimental photo.
+diptych:
+  - id: "01a"
+    kind: "lab"
+    image: "/assets/images/home/fig-01a-catalysis-rig.webp"
+    alt: "[Fixed-bed catalysis rig]"
+    caption: "FIG. 01A — [FIXED-BED CATALYSIS RIG, CNU LABORATORY]"
+    lab_filter: true
+  - id: "01b"
+    kind: "dft"
+    image: "/assets/images/home/fig-01b-dft-model.webp"
+    alt: "[DFT descriptor and adsorption model]"
+    caption: "FIG. 01B — [DFT DESCRIPTOR & ADSORPTION MODEL]"
+
+# Four-cell metrics strip. Values stay as given until the owner confirms them.
+metrics:
+  - value: "[13]"
+    label: "[Peer-reviewed articles]"
+  - value: "[XXX+ · h=X]"
+    label: "[Citations · h-index]"
+  - value: "[2]"
+    label: "[Int'l stays (GT · UCPH)]"
+  - value: "[2-Node]"
+    label: "[Slurm · DFT · MLIP cluster]"
+
+# Source line under the strip, right-aligned. Leave empty to hide it.
+metrics_source: "[Google Scholar, 2026.12]"
