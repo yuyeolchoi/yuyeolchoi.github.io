@@ -31,7 +31,7 @@
     - "2020-lta-sr-capture"
 
 - id: "descriptors"
-  figure_caption: "Schematic: a descriptor trend, activation barrier against adsorption energy."
+  figure_caption: "Schematic: adsorption energy at a metal–support site (left) and the barrier along the reaction pathway (right)."
   short: "Descriptors and mechanism"
   title: "Catalyst descriptors and mechanism analysis"
   description: "This theme highlights DFT-based descriptor and mechanism analysis used to interpret adsorption, activation trends, and metal-support interactions in published catalyst studies."

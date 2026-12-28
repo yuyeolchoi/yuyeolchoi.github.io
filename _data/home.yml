@@ -5,6 +5,11 @@
 # Example: "Open to Postdoc / R&D roles starting [YYYY.MM]"
 availability: ""
 
+# Switches: set to true to show each block. Both are off until the images
+# and figures are ready; the data below stays as it is.
+show_diptych: false
+show_metrics: false
+
 # Experimental x DFT diptych. Put each image file at the path given; until a
 # file exists there, the page shows an empty frame of the same size instead
 # of a broken image. lab_filter: false turns off the muted colour correction
