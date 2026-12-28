@@ -223,6 +223,24 @@ small, .meta, figcaption, th, label { font-size: var(--text-md); font-weight: 50
 .band-ink ::selection { background: var(--color-accent); color: var(--color-accent-ink); }
 
 /* Research themes as rows */
+/* Research workflow: four steps in a loop, stacked on a phone */
+.method-section { padding-block: var(--space-xl) 0; }
+.method-loop { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-xl); }
+.method-step { position: relative; padding: var(--space-md) var(--space-lg); border: var(--rule-hair) solid var(--color-rule-2); background: var(--color-sheet); }
+.method-step h3 { margin: 0; font-family: var(--font-display); font-weight: 600; font-size: var(--text-lg); color: var(--color-ink); }
+.method-step p { margin: var(--space-2xs) 0 0; font-size: var(--text-md); max-width: none; }
+.method-step .method-themes { margin-top: var(--space-sm); font-size: var(--text-sm); color: var(--color-muted); }
+.method-themes a { color: var(--color-accent); }
+.method-step + .method-step::before { content: ""; position: absolute; left: 50%; top: calc(-1 * var(--space-xl)); width: var(--rule-hair); height: calc(var(--space-xl) - 6px); background: var(--color-rule-2); }
+.method-step + .method-step::after { content: ""; position: absolute; left: 50%; top: -7px; transform: translateX(-50%); border-left: 4px solid transparent; border-right: 4px solid transparent; border-top: 6px solid var(--color-rule-2); }
+.method-return { margin: var(--space-md) 0 0; padding-top: var(--space-xs); border-top: var(--rule-hair) dashed var(--color-rule-2); color: var(--color-muted); font-size: var(--text-md); }
+.method-return::before { content: "↺\00a0"; color: var(--color-accent); }
+@media (min-width: 60rem) {
+  .method-loop { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--space-xl); }
+  .method-step + .method-step::before { left: calc(-1 * var(--space-xl)); top: 2.1rem; width: calc(var(--space-xl) - 6px); height: var(--rule-hair); }
+  .method-step + .method-step::after { left: -7px; top: 2.1rem; transform: translateY(-50%); border-top: 4px solid transparent; border-bottom: 4px solid transparent; border-left: 6px solid var(--color-rule-2); border-right: 0; }
+}
+
 .theme-rows { border-top: var(--rule-hair) solid var(--color-ink); }
 .research-theme { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-lg) var(--gap-columns); padding-block: var(--space-xl); border-bottom: var(--rule-hair) solid var(--color-rule); }
 .research-theme h2 { font-size: var(--text-xl); max-width: 24ch; }

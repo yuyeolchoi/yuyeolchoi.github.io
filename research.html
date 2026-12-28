@@ -13,11 +13,31 @@ description: "Research overview and detailed research stories by Yuyeol Choi."
   </div>
 </section>
 
+{% assign method = site.data.research_method %}
+<section class="section method-section">
+  <div class="container">
+    <div class="project-diagram-head">
+      <h2 class="project-diagram-title">{{ method.title }}</h2>
+      <p class="project-diagram-aside">{{ method.aside }}</p>
+    </div>
+    <ol class="method-loop" aria-label="Research workflow: {% for step in method.steps %}{{ step.title }}{% unless forloop.last %}, then {% endunless %}{% endfor %}. {{ method.loop }}">
+      {% for step in method.steps %}
+        <li class="method-step">
+          <h3>{{ step.title }}</h3>
+          <p>{{ step.text }}</p>
+          <p class="method-themes">{% for tid in step.themes %}{% assign th = site.data.research_themes | where: "id", tid | first %}<a href="#{{ th.id }}">{{ th.short }}</a>{% unless forloop.last %}&nbsp;· {% endunless %}{% endfor %}</p>
+        </li>
+      {% endfor %}
+    </ol>
+    <p class="method-return">{{ method.loop }}</p>
+  </div>
+</section>
+
 <section class="section">
   <div class="container">
     <div class="theme-rows">
       {% for theme in site.data.research_themes %}
-        <article class="research-theme">
+        <article class="research-theme" id="{{ theme.id }}">
           <h2>{{ theme.title }}</h2>
           <div>
             <p>{{ theme.description }}</p>
