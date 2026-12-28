@@ -48,7 +48,7 @@
     var left = 30, valueW = 52, plotR = W - valueW, top = 4, blockGap = 14, axisH = 30, bands = [];
     var x = function (v) { return left + (v / 100) * (plotR - left); };
     clear(svg);
-    var grid = node(svg, "g", {}), body = node(svg, "g", {});
+    var grid = node(svg, "g", {}), body = node(svg, "g", {}), over = node(svg, "g", {});
     var y = top;
     d.series.forEach(function (s) {
       var name = node(body, "text", { x: 0, y: y + 15, class: "bf-label" }, s.label);
@@ -60,22 +60,22 @@
       var line = y + 33;
       if (gx + pw > W) { pText.setAttribute("x", 0); pText.setAttribute("y", line); line += 18; }
       s.breakdown.forEach(function (b) { node(body, "text", { x: 0, y: line, class: "bf-sub" }, b); line += 18; });
-      bands.push([line - 8, line + 4 + 22 + 8]);
+      bands.push([line - 8, line + 4 + 20 + 9]);
       [["off", "Off"], ["on", "On"]].forEach(function (r, i) {
-        var v = s["rag_" + r[0]], cy = line + 4 + i * 22;
+        var v = s["rag_" + r[0]], cy = line + 4 + i * 20;
         node(body, "text", { x: 0, y: cy + 4, class: "bf-sub" }, r[1]);
+        node(body, "rect", { x: x(0), y: cy - 7, width: x(v.pct) - x(0), height: 14, class: "bf-bar bf-bar-" + r[0] });
         node(body, "line", { x1: x(v.lo), x2: x(v.hi), y1: cy, y2: cy, class: "bf-ci" });
-        node(body, "line", { x1: x(v.lo), x2: x(v.lo), y1: cy - 5, y2: cy + 5, class: "bf-ci" });
-        node(body, "line", { x1: x(v.hi), x2: x(v.hi), y1: cy - 5, y2: cy + 5, class: "bf-ci" });
-        node(body, "circle", { cx: x(v.pct), cy: cy, r: 5, class: "bf-pt bf-pt-" + r[0] });
+        node(body, "line", { x1: x(v.lo), x2: x(v.lo), y1: cy - 4, y2: cy + 4, class: "bf-ci" });
+        node(body, "line", { x1: x(v.hi), x2: x(v.hi), y1: cy - 4, y2: cy + 4, class: "bf-ci" });
         node(body, "text", { x: W, y: cy + 4, class: "bf-num" + (r[0] === "on" ? " bf-gain" : ""), "text-anchor": "end" }, v.pct.toFixed(1) + "%");
       });
-      y = line + 4 + 22 + 10 + blockGap;
+      y = line + 4 + 20 + 11 + blockGap;
     });
     var plotBottom = y - blockGap;
     bands.forEach(function (b) {
       [0, 50, 75, 100].forEach(function (t) { node(grid, "line", { x1: x(t), x2: x(t), y1: b[0], y2: b[1], class: "bf-grid" }); });
-      node(grid, "line", { x1: x(d.chance), x2: x(d.chance), y1: b[0], y2: b[1], class: "bf-chance" });
+      node(over, "line", { x1: x(d.chance), x2: x(d.chance), y1: b[0], y2: b[1], class: "bf-chance" });
     });
     node(grid, "line", { x1: left, x2: plotR, y1: plotBottom, y2: plotBottom, class: "bf-grid" });
     [0, 50, 75, 100].forEach(function (t) {
