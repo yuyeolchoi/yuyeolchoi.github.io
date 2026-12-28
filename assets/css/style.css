@@ -480,24 +480,30 @@ small, .meta, figcaption, th, label { font-size: var(--text-md); font-weight: 50
   .flow-loop + .flow-note { display: none; }
 }
 
-/* A figure the reader opens on demand: the summary row keeps the figure head's look */
-.project-collapse > summary { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: var(--space-2xs) var(--space-lg); align-items: center; list-style: none; cursor: pointer; }
-.project-collapse > summary::-webkit-details-marker { display: none; }
-.project-collapse > summary .project-diagram-title { grid-column: 1; }
-.project-collapse > summary .project-diagram-aside { grid-column: 1; }
-.project-collapse > summary .collapse-toggle { grid-column: 2; grid-row: 1 / span 2; }
-.project-collapse > summary:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 4px; }
-.collapse-toggle { display: inline-flex; align-items: center; gap: var(--space-xs); padding: var(--space-xs) var(--space-md); border: var(--rule-hair) solid var(--color-ink); font-family: var(--font-display); font-weight: 500; font-size: var(--text-md); color: var(--color-ink); white-space: nowrap; }
-.collapse-toggle::before { content: "+"; font-family: var(--font-outlier); color: var(--color-accent); }
-.collapse-toggle::after { content: "Show charts"; }
-.project-collapse[open] .collapse-toggle::before { content: "\2212"; }
-.project-collapse[open] .collapse-toggle::after { content: "Hide charts"; }
-.project-collapse > summary:hover .collapse-toggle { border-color: var(--color-accent); color: var(--color-accent); }
-.project-collapse[open] > summary { margin-bottom: var(--space-lg); }
+/* Blocks the reader opens on demand. The toggle sits right beside the title;
+   the aside drops to its own line under both. */
+.collapse-summary { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2xs) var(--space-md); list-style: none; cursor: pointer; }
+.collapse-summary::-webkit-details-marker { display: none; }
+.collapse-summary .project-diagram-title { margin: 0; }
+.collapse-summary .project-diagram-aside { flex-basis: 100%; }
+.collapse-summary:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 4px; }
+.collapse-toggle { display: inline-flex; align-items: center; gap: var(--space-2xs); padding: var(--space-3xs) var(--space-sm); border: var(--rule-hair) solid var(--color-rule-2); background: var(--color-sheet); font-family: var(--font-display); font-weight: 500; font-size: var(--text-sm); line-height: 1.5; color: var(--color-ink); white-space: nowrap; }
+.collapse-toggle::before { content: "+"; width: 0.75em; text-align: center; font-family: var(--font-outlier); color: var(--color-accent); }
+.collapse-toggle::after { content: attr(data-show); }
+.project-collapse[open] > .collapse-summary .collapse-toggle::before { content: "\2212"; }
+.project-collapse[open] > .collapse-summary .collapse-toggle::after { content: attr(data-hide); }
+.collapse-summary:hover .collapse-toggle { border-color: var(--color-accent); color: var(--color-accent); }
+.project-collapse[open] > .collapse-summary { margin-bottom: var(--space-lg); }
 .project-collapse > .project-figure { margin: 0; }
-@media (max-width: 40rem) {
-  .project-collapse > summary { grid-template-columns: minmax(0, 1fr); }
-  .project-collapse > summary .collapse-toggle { grid-column: 1; grid-row: auto; justify-self: start; margin-top: var(--space-xs); }
+.project-details { margin-top: var(--space-md); }
+.project-details[open] > .collapse-summary { margin-bottom: var(--space-md); }
+.project-details-body { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-lg) var(--gap-columns); align-items: start; }
+.project-details-text p { max-width: 60ch; }
+.project-details-text p + p { margin-top: var(--space-md); }
+.project-details .project-figure img { max-width: 24rem; }
+@media (min-width: 60rem) {
+  .project-details-body { grid-template-columns: 8fr 4fr; }
+  .project-details .project-figure img { max-width: none; }
 }
 
 /* Two uses of one cluster, side by side */

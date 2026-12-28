@@ -1,0 +1,11 @@
+{% comment %}
+  Summary row for a figure the reader opens on demand: the title, then the
+  toggle right beside it, then the aside on its own line. Pass title, aside,
+  show and hide (button labels). With no title, the row is the button alone.
+{% endcomment %}
+<summary class="collapse-summary{% unless include.title %} collapse-summary-bare{% endunless %}">
+  {% if include.title %}<h3 class="project-diagram-title">{{ include.title }}</h3>{% endif %}
+  <span class="collapse-toggle" data-show="{{ include.show }}" data-hide="{{ include.hide }}" aria-hidden="true"></span>
+  {% unless include.title %}<span class="sr-only">{{ include.label | default: include.show }}</span>{% endunless %}
+  {% if include.aside and include.aside != "" %}<span class="project-diagram-aside">{{ include.aside }}</span>{% endif %}
+</summary>

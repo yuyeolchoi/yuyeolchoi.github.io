@@ -22,6 +22,7 @@ description: "Research infrastructure and tools built by Yuyeol Choi."
         {% assign diagram = project.diagram | default: "" %}
         {% assign solo = false %}
         {% if image == "" and source == "" %}{% unless project.links.size > 0 %}{% assign solo = true %}{% endunless %}{% endif %}
+        {% if project.collapse_details %}{% assign solo = true %}{% endif %}
         <article class="project{% if solo %} solo{% endif %}" id="{{ project.id }}">
           <div class="project-main">
             <p class="project-kicker">
@@ -31,11 +32,31 @@ description: "Research infrastructure and tools built by Yuyeol Choi."
             <h2>{{ project.title }}</h2>
             <div class="project-rule" aria-hidden="true"></div>
             <p class="lead">{{ project.summary }}</p>
+            {% if project.collapse_details %}
+            <details class="project-collapse project-details">
+              {% include collapse-summary.html show="Show photo and notes" hide="Hide photo and notes" label="Photo and notes" %}
+              <div class="project-details-body">
+                <div class="project-details-text">
+                  {% for paragraph in project.body %}
+                    <p>{{ paragraph }}</p>
+                  {% endfor %}
+                </div>
+                {% if image != "" %}
+                <figure class="project-figure">
+                  <img src="{{ image | relative_url }}" alt="{{ project.image_alt }}" loading="lazy" width="720" height="720">
+                  {% if project.caption != "" %}<figcaption>{{ project.caption }}</figcaption>{% endif %}
+                </figure>
+                {% endif %}
+              </div>
+            </details>
+            {% else %}
             {% for paragraph in project.body %}
               <p>{{ paragraph }}</p>
             {% endfor %}
+            {% endif %}
           </div>
-          {% if image != "" %}
+          {% if project.collapse_details %}
+          {% elsif image != "" %}
             <figure class="project-figure">
               <img src="{{ image | relative_url }}" alt="{{ project.image_alt }}" loading="lazy" width="720" height="720">
               {% if project.caption != "" %}<figcaption>{{ project.caption }}</figcaption>{% endif %}
@@ -55,14 +76,26 @@ description: "Research infrastructure and tools built by Yuyeol Choi."
             </ul>
           {% endif %}
           {% if diagram != "" %}
+            {% assign diagram_title = project.diagram_title | default: "System architecture & stack" %}
+            {% if project.diagram_collapsed %}
+            <details class="project-collapse project-diagram-wide">
+              {% capture diagram_aside %}{% if project.stack.size > 0 %}{{ project.stack | join: "&nbsp;· " }}{% endif %}{% endcapture %}
+              {% include collapse-summary.html title=diagram_title aside=diagram_aside show="Show workflow" hide="Hide workflow" %}
+              <figure class="project-figure project-diagram">
+                {% include {{ diagram }} %}
+                {% if project.diagram_caption and project.diagram_caption != "" %}<figcaption>{{ project.diagram_caption }}</figcaption>{% endif %}
+              </figure>
+            </details>
+            {% else %}
             <figure class="project-figure project-diagram project-diagram-wide">
               <div class="project-diagram-head">
-                <h3 class="project-diagram-title">{{ project.diagram_title | default: "System architecture & stack" }}</h3>
+                <h3 class="project-diagram-title">{{ diagram_title }}</h3>
                 {% if project.stack.size > 0 %}<p class="project-diagram-aside">{{ project.stack | join: "&nbsp;· " }}</p>{% endif %}
               </div>
               {% include {{ diagram }} %}
               {% if project.diagram_caption and project.diagram_caption != "" %}<figcaption>{{ project.diagram_caption }}</figcaption>{% endif %}
             </figure>
+            {% endif %}
           {% endif %}
           {% if project.tracks.size > 0 %}
             <div class="project-tracks">
@@ -93,11 +126,7 @@ description: "Research infrastructure and tools built by Yuyeol Choi."
           {% if project.figure %}
             {% if project.figure.collapsed %}
             <details class="project-collapse project-diagram-wide project-section">
-              <summary>
-                <h3 class="project-diagram-title">{{ project.figure.title }}</h3>
-                {% if project.figure.aside %}<span class="project-diagram-aside">{{ project.figure.aside }}</span>{% endif %}
-                <span class="collapse-toggle" aria-hidden="true"></span>
-              </summary>
+              {% include collapse-summary.html title=project.figure.title aside=project.figure.aside show="Show charts" hide="Hide charts" %}
               <figure class="project-figure">
                 {% include diagrams/bench-figure.html figure=project.figure %}
                 {% if project.figure.caption %}<figcaption>{{ project.figure.caption }}</figcaption>{% endif %}

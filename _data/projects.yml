@@ -31,6 +31,8 @@
   summary: "A two-node Linux workstation cluster that I assembled myself from second-hand parts. Node 1 is the AI and control head, Node 2 a GPU and CPU compute worker, and Slurm schedules work across both."
   body:
     - "It runs my DFT, MD and MLIP calculations and an offline local LLM with retrieval over my own papers and notes. A live monitoring dashboard, written with an AI coding assistant, follows every job and service on both nodes."
+  # Photo and body paragraphs sit in a closed block under the summary.
+  collapse_details: true
   image: "/assets/images/projects/compute-server.jpg"
   image_alt: "A machine under repair with its parts out: a two-fan liquid-cooler radiator in front, the graphics card and power supply behind it, resting on a second workstation server."
   caption: "2026, mid-repair after a hardware failure: the radiator, graphics card and power supply out on the bench. The workstation server underneath kept running."
@@ -109,6 +111,7 @@
       url: "https://github.com/yuyeolchoi/spa2csv_gui/releases"
       note: "x64 and x86 builds on the Releases page"
   diagram: "diagrams/spa2csv.html"
+  diagram_collapsed: true
   diagram_title: "Workflow: before & after"
   diagram_caption: "The manual export in OMNIC against the converter's single pass."
   body:
