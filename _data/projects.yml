@@ -41,12 +41,12 @@
       title: "Computational catalysis"
       stack: ["CP2K", "ORCA", "Quantum ESPRESSO", "LAMMPS", "MLIPs"]
       body:
-        - "My own Python toolchain automates the route from a bulk structure to checked surface and adsorption calculations, with machine-learning potentials screening candidates before DFT. It has been tested on 95 facets of 20 oxides."
+        - "Surface and adsorption calculations run on both nodes. I use the local LLM to draft input files and to check them for errors, and I check the details of every setting and result myself."
     - id: "local-llm"
       title: "Local LLM & offline retrieval"
       stack: ["Open WebUI", "Qdrant", "Ollama", "Docling"]
       body:
-        - "An NVFP4 inference server on Node 1 answers from an offline Qdrant index of my paper library, computational-chemistry manuals and MLIP papers, and research notes. Retrieval uses bge-m3 embeddings and a reranker, and the assistant drafts DFT and MD inputs that I review before any job is submitted."
+        - "An NVFP4 inference server on Node 1 answers from an offline Qdrant index of my paper library, computational-chemistry manuals and MLIP papers, and research notes. Retrieval uses bge-m3 embeddings and a reranker."
   # Measured results, drawn as a two-panel inline SVG figure by assets/js/bench-figure.js.
   # Model labels are public names without variant suffixes.
   figure:
