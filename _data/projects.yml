@@ -41,7 +41,7 @@
       title: "Computational catalysis"
       stack: ["CP2K", "ORCA", "Quantum ESPRESSO", "LAMMPS", "MLIPs"]
       body:
-        - "Surface and adsorption calculations run on both nodes. I use the local LLM to draft input files and to check them for errors, and I check the details of every setting and result myself."
+        - "Surface and adsorption calculations run on both nodes. I use the local LLM to draft input files and to check them for errors, and I verify the details of every setting and result myself."
     - id: "local-llm"
       title: "Local LLM & offline retrieval"
       stack: ["Open WebUI", "Qdrant", "Ollama", "Docling"]
