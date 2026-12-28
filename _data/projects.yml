@@ -57,6 +57,7 @@
         - "Behind it, a Qdrant database of about 87,700 chunks, held entirely offline, is split into four collections: my paper library (about 75,000 chunks), computational-chemistry documentation (10,046 chunks), lab notes and lab handoffs. The documentation collection holds the ORCA 6.1, Quantum ESPRESSO, CP2K 2025.2 and LAMMPS manuals, open-source computational-chemistry skills, the original papers of five MLIPs (MACE-MP-0 and MPA-0, MACE, OMat24, FAIRChem UMA, OC22) and my own protocols."
         - "The assistant also drafts DFT and MD inputs and submits Node 2 jobs through a whitelisted Slurm bridge, only after a dry run that I review. Its terminal (SpectroChemPy, pyGAPS, pybaselines, lmfit, Cantera, ASE, pymatgen) draws publication-resolution plots inline, and ComfyUI on Node 2 prototypes graphical abstracts."
   # Full-width rows of the toolchain, then the measured results, then the retrieval pipeline.
+  # Model names are shown by the owner's choice (2026-12-28).
   toolchain_title: "Computational catalysis toolchain"
   toolchain_aside: "95 facets of 20 oxides checked across five crystal systems"
   toolchain:
@@ -84,9 +85,9 @@
         - { label: "Time to first token", num: true }
         - { label: "Used for" }
       rows:
-        - ["35B MoE", "256K", "263–299 tok/s", "97–200 ms", "Fast tool calls and everyday use"]
-        - ["35B with PLE (44 GB)", "256K", "241–270 tok/s", "188–206 ms", "Long-form and academic research"]
-        - ["176B MoE, 6B active (123 GB)", "128K", "120–135 tok/s", "0.29–1.02 s", "Deep mechanistic reasoning and complex code design, with 80 of 125 GiB of RAM in use"]
+        - ["qwen4-35b-a3b (35B MoE)", "256K", "263–299 tok/s", "97–200 ms", "Fast tool calls and everyday use"]
+        - ["qwen4-35b-unbound (35B with PLE, 44 GB)", "256K", "241–270 tok/s", "188–206 ms", "Long-form and academic research"]
+        - ["qwen3.8-flash-next and -uncensored (176B MoE, 6B active, 123 GB)", "128K", "120–135 tok/s", "0.29–1.02 s", "Deep mechanistic reasoning and complex code design, with 80 of 125 GiB of RAM in use"]
       caption: "A cached 3K-token system prompt is served in 0.13 s (23,753 tok/s)."
     - title: "Retrieval A/B benchmark"
       aside: "12 in-house questions on catalysis, CP2K and MLIPs"
@@ -97,8 +98,8 @@
         - { label: "With MLIP and protocol documents", num: true }
         - { label: "Gain", num: true }
       rows:
-        - ["176B MoE, 6B active", "77.1% (6/12)", "85.4% (8/12)", "95.1% (10/12)", "+18.0 pp"]
-        - ["35B with PLE", "79.9% (6/12)", "88.2% (8/12)", "93.1% (10/12)", "+13.2 pp"]
+        - ["qwen3.8-flash-next-uncensored", "77.1% (6/12)", "85.4% (8/12)", "95.1% (10/12)", "+18.0 pp"]
+        - ["qwen4-35b-unbound", "79.9% (6/12)", "88.2% (8/12)", "93.1% (10/12)", "+13.2 pp"]
       caption: "Score, with questions passed in brackets. Questions on CP2K 2025.2 syntax (DFTD4, BASIS_MOLOPT_UCL, &OT against &KPOINTS) scored 0% without retrieval and 100% with it."
   track_diagram: "diagrams/rag-assistant.html"
   track_diagram_title: "Retrieval pipeline"
