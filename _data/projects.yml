@@ -19,47 +19,91 @@
 #               optional second full-width diagram below the tracks
 
 - id: "compute-server"
-  title: "Research compute cluster: build and operation"
+  title: "Personal 2-node AI & HPC cluster: build and operation"
   type: "Infrastructure"
   stack:
     - "Linux"
     - "Slurm"
     - "Environment modules"
     - "Tailscale"
-    - "rsync"
+    - "n2-sync"
   status: "In daily use"
   source: ""
-  summary: "A two-node Linux cluster that I assembled myself from second-hand computers and workstation parts. It runs my DFT, MD and MLIP calculations and the local AI tools I use for literature, analysis and writing."
+  summary: "A personal two-node cluster that I assembled myself from second-hand computers and workstation parts. It runs my DFT, MD and MLIP calculations and a local LLM stack for literature, analysis and writing, with retrieval kept entirely on local hardware."
   body:
-    - "The two nodes sit in separate places and are joined over Tailscale, with Slurm scheduling across both. Each node runs jobs from its own local NVMe scratch, and rsync-based scripts send inputs and collect results, so nothing depends on a shared file system over the WAN. A dedicated NAS takes incremental backups and is never mounted live."
-    - "The cluster is not a one-off build: I keep it running and adjust it as the work demands, which is where most of what I know about running research computing on a small budget has come from. A telemetry dashboard, written with an AI coding assistant, shows both nodes' hardware in one top-down strip, a topology map that filters by workflow, an environment-module catalog it scans on its own, and a check that no service sends data off the cluster."
+    - "Node 1 is the AI and control head: a Threadripper PRO 5955WX (16 cores, SMT off), 128 GB of ECC memory and an RTX PRO 4000 Blackwell (24 GB, 140 W). It serves the local LLM, Open WebUI, the Qdrant vector database, the embedding model, an analysis terminal and the dashboard. Node 2 is a dedicated compute worker: a Ryzen 9 5950X (16 cores, SMT off), 128 GB of memory and a TITAN V (12 GB, 7.5 TFLOPS FP64)."
+    - "The nodes are joined by a direct Tailscale peer-to-peer link of about 3 ms. Each runs jobs from its own NVMe scratch, a lightweight sync CLI (n2-sync) moves inputs and results, and NAS Storage holds the long-term archive. When a Slurm job starts on Node 2, a Prolog script unloads the idle AI workers there, so the calculation gets all of the GPU memory."
+    - "The cluster is not a one-off build: I keep it running and adjust it as the work demands. A web dashboard, written with an AI coding assistant, follows every Slurm job across CP2K, ORCA, Quantum ESPRESSO, LAMMPS and MLIP runs with live progress, an estimated finish time in KST and error watching. It also holds an interactive CP2K 2025.2 input simulator and .inp dissector (block-by-block syntax notes, a QE and VASP correspondence table, static preflight checks), the network topology with Tailscale device status, and a seven-tab operations handbook."
   # TODO(owner): add a sentence on a concrete modification made during operation
   # (a GPU swap, a queue setting, a storage change) once confirmed.
   image: "/assets/images/projects/compute-server.jpg"
   image_alt: "A machine under repair with its parts out: a two-fan liquid-cooler radiator in front, the graphics card and power supply behind it, resting on a second workstation server."
   caption: "2026, mid-repair after a hardware failure: the radiator, graphics card and power supply out on the bench. The workstation server underneath kept running."
   diagram: "diagrams/compute-server.html"
-  diagram_caption: "How work travels: from a laptop over Tailscale to the head node, where Slurm sends each calculation to the node that suits it. Inputs and results move between the nodes' local scratch by rsync, and both nodes back up incrementally to the NAS."
+  diagram_caption: "How work travels: from a laptop over Tailscale to Node 1, where Slurm sends each calculation to the node that suits it. The nodes share a direct peer-to-peer link of about 3 ms, n2-sync moves inputs and results between their local scratch, and NAS Storage keeps the archive."
   # Two uses of the same hardware, shown side by side under the architecture diagram.
   tracks:
     - id: "calculations"
-      title: "Calculations"
-      stack: ["ORCA", "Quantum ESPRESSO", "SIESTA", "CP2K (CUDA)", "LAMMPS (Kokkos, ReaxFF, MACE ML-IAP)", "xTB", "MACE", "UMA (FAIRChem)", "Sella"]
+      title: "AI-assisted computational catalysis"
+      stack: ["CP2K 2025.2", "ORCA 6.1", "Quantum ESPRESSO", "LAMMPS", "SIESTA", "xTB", "MACE-MPA-0", "UMA (FAIRChem)", "Sella"]
       body:
-        - "Slurm runs DFT, MD and MLIP jobs, and an environment-module stack loads each code per job. Machine-learned interatomic potentials (MACE, UMA) screen structures and drive transition-state searches with Sella before DFT checks the energies."
-        - "Jobs go where their hardware fits. FP64-heavy GPU work (CP2K, LAMMPS with Kokkos and ReaxFF, MLIP and Sella runs) goes to Node 2, which keeps Node 1's GPU free for LLM inference, and both nodes share one CPU queue of 32 cores."
-        - "A Slurm Prolog script keeps the AI tooling out of the way: when a GPU job starts on Node 2, the helper services there release their GPU memory, waiting for any image render in progress to finish first, so calculations never compete with them."
+        - "A Python toolchain, listed below, takes a structure from bulk to a checked DFT input: it cuts slabs, symmetrises Tasker polar facets, assigns antiferromagnetic spins, finds adsorption sites, screens adsorbate orientations with MLIPs and writes CP2K or ORCA inputs with the electronic solver chosen for each case."
+        - "The slab builder has been checked on 95 facets of 20 oxides across five crystal systems, and every CP2K input passes a cp2k.psmp --check preflight before it is queued. FP64-heavy GPU work goes to Node 2, both nodes share one CPU queue of 32 cores, and CPU jobs on Node 2 run in pairs, one on each of the 5950X's two 8-core chiplets."
     - id: "local-llm"
-      title: "Local LLM services"
-      stack: ["Open WebUI", "Docling", "Ollama", "Qdrant", "ComfyUI"]
+      title: "Local LLM inference and retrieval"
+      stack: ["Open WebUI", "Qdrant", "Ollama (bge-m3)", "bge-reranker-v2-m3", "Docling", "ComfyUI"]
       body:
-        - "A retrieval-augmented LLM on Node 1 searches three separate Qdrant collections: published papers, my research and experiment journals, and code and session handoffs. Documents are parsed with Docling and embedded with bge-m3; a question in Open WebUI runs a hybrid search that matches both meaning and chemical formulas, a reranker on Node 2 orders the results, and the local LLM answers from the retrieved passages, citing them."
-        - "Its terminal holds a catalysis analysis environment (SpectroChemPy for DRIFTS, pyGAPS for BET physisorption, pybaselines, lmfit, Cantera, ASE and pymatgen) that draws publication-resolution plots inline. Every service runs on local hardware, so unpublished data and drafts stay on the cluster."
-        - "A sandboxed Slurm bridge with a whitelist of allowed actions lets the assistant draft DFT and MD inputs and submit or fetch Node 2 jobs, always after a dry run that I review, and without shell access to either host. ComfyUI on Node 2 is connected to Open WebUI without interrupting the LLM, and I use it to prototype graphical abstracts and 3D catalyst illustrations alongside the experimental and computational figures."
+        - "The inference server (Basalt) runs models in Blackwell-native NVFP4 on the single 24 GB GPU and spills to system memory where it helps: an elastic KV cache in int8 or fp8 of up to 256K tokens, with 32K resident on the GPU and the rest streamed from pinned RAM, PLE tables kept in RAM, and a prompt cache that serves a cached 3K-token system prompt in 0.13 s (23,753 tok/s)."
+        - "Behind it, a Qdrant database of about 87,700 chunks, held entirely offline, is split into four collections: my paper library (about 75,000 chunks), computational-chemistry documentation (10,046 chunks), lab notes and lab handoffs. The documentation collection holds the ORCA 6.1, Quantum ESPRESSO, CP2K 2025.2 and LAMMPS manuals, open-source computational-chemistry skills, the original papers of five MLIPs (MACE-MP-0 and MPA-0, MACE, OMat24, FAIRChem UMA, OC22) and my own protocols."
+        - "The assistant also drafts DFT and MD inputs and submits Node 2 jobs through a whitelisted Slurm bridge, only after a dry run that I review. Its terminal (SpectroChemPy, pyGAPS, pybaselines, lmfit, Cantera, ASE, pymatgen) draws publication-resolution plots inline, and ComfyUI on Node 2 prototypes graphical abstracts."
+  # Full-width rows of the toolchain, then the measured results, then the retrieval pipeline.
+  toolchain_title: "Computational catalysis toolchain"
+  toolchain_aside: "95 facets of 20 oxides checked across five crystal systems"
+  toolchain:
+    - name: "struct_desc.py"
+      text: "A five-stage filter for impossible facets, automatic repeat and fixed layer counts, antiferromagnetic spin assignment and adsorption-site detection."
+    - name: "catalysis_builder.py"
+      text: "Bulk-to-slab cutting, automatic symmetrisation of Tasker polar facets (--cap auto), adsorbate placement, and CP2K or ORCA input generation with the electronic solver chosen automatically."
+    - name: "organic_adsorb.py"
+      text: "Several PCA-based orientations of large organic adsorbates, fast MLIP screening with MACE-MPA-0 + D3 or UMA, then DFT on the top K."
+    - name: "bulk_cell_opt_batch.py"
+      text: "Bulk cell optimisation in batches."
+    - name: "cp2k_diagnose.py"
+      text: "Four-rung automatic diagnosis of CP2K output."
+    - name: "thermo_calc.py"
+      text: "Zero-point energy and adsorption free energy, ΔG_ads(T, P)."
+    - name: "neb_builder.py"
+      text: "Climbing-image NEB paths from IDPP interpolation."
+  tables:
+    - title: "Local LLM inference, measured"
+      aside: "One 140 W, 24 GB GPU with 128 GB of ECC RAM · December 2026"
+      columns:
+        - { label: "Model" }
+        - { label: "Context", num: true }
+        - { label: "Throughput", num: true }
+        - { label: "Time to first token", num: true }
+        - { label: "Used for" }
+      rows:
+        - ["35B MoE", "256K", "263–299 tok/s", "97–200 ms", "Fast tool calls and everyday use"]
+        - ["35B with PLE (44 GB)", "256K", "241–270 tok/s", "188–206 ms", "Long-form and academic research"]
+        - ["176B MoE, 6B active (123 GB)", "128K", "120–135 tok/s", "0.29–1.02 s", "Deep mechanistic reasoning and complex code design, with 80 of 125 GiB of RAM in use"]
+      caption: "A cached 3K-token system prompt is served in 0.13 s (23,753 tok/s)."
+    - title: "Retrieval A/B benchmark"
+      aside: "12 in-house questions on catalysis, CP2K and MLIPs"
+      columns:
+        - { label: "Model" }
+        - { label: "Without retrieval", num: true }
+        - { label: "First retrieval set", num: true }
+        - { label: "With MLIP and protocol documents", num: true }
+        - { label: "Gain", num: true }
+      rows:
+        - ["176B MoE, 6B active", "77.1% (6/12)", "85.4% (8/12)", "95.1% (10/12)", "+18.0 pp"]
+        - ["35B with PLE", "79.9% (6/12)", "88.2% (8/12)", "93.1% (10/12)", "+13.2 pp"]
+      caption: "Score, with questions passed in brackets. Questions on CP2K 2025.2 syntax (DFTD4, BASIS_MOLOPT_UCL, &OT against &KPOINTS) scored 0% without retrieval and 100% with it."
   track_diagram: "diagrams/rag-assistant.html"
   track_diagram_title: "Retrieval pipeline"
   track_diagram_aside: "Open WebUI&nbsp;· Docling&nbsp;· Ollama&nbsp;· Qdrant"
-  track_diagram_caption: "Documents are indexed once into three collections; each question is answered from the passages retrieved for it."
+  track_diagram_caption: "Documents are indexed once into four collections; each question is answered from the passages retrieved for it."
 
 - id: "spa2csv"
   title: "SPA to CSV converter"
