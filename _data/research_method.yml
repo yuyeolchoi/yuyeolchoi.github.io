@@ -1,0 +1,18 @@
+# How the experimental and computational work connect, shown at the top of
+# the Research page. Each step names the research themes (by id) that use it.
+title: "From experiment to theory"
+aside: "The themes below each use one or more of these steps."
+steps:
+  - title: "Make"
+    text: "Synthesise zeolite, metal oxide and supported metal catalysts."
+    themes: ["catalyst-families"]
+  - title: "Measure"
+    text: "Characterise the catalysts and test activity, selectivity and stability in reaction."
+    themes: ["c1-activation", "dehydrogenation"]
+  - title: "Explain"
+    text: "Interpret adsorption and activation trends with DFT descriptors and reaction mechanisms."
+    themes: ["descriptors", "c1-activation"]
+  - title: "Refine"
+    text: "Carry what the descriptors show into the next catalyst design."
+    themes: ["catalyst-families", "descriptors"]
+loop: "Refine feeds the next round of Make."
