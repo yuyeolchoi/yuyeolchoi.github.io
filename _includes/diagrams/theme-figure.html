@@ -61,24 +61,18 @@
   <text class="mi-label" x="200" y="137" text-anchor="middle">metal</text>
 </svg>
 {% when "descriptors" %}
-<svg class="theme-svg" viewBox="0 0 240 150" aria-hidden="true" focusable="false">
-  <defs><marker id="tf-head-ds" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0 L8 4 L0 8 z" class="mi-accent"/></marker></defs>
-  {% for i in (0..6) %}<circle class="tf-atom" cx="{{ i | times: 14 | plus: 14 }}" cy="116" r="7"/>{% endfor %}
-  {% for i in (0..5) %}<circle class="tf-atom tf-atom-back" cx="{{ i | times: 14 | plus: 21 }}" cy="129" r="7"/>{% endfor %}
-  <circle class="tf-site" cx="40" cy="102" r="7"/><circle class="tf-site" cx="54" cy="102" r="7"/><circle class="tf-site" cx="47" cy="90" r="7"/>
-  <line class="mi-accent-line mi-dash" x1="68" y1="73" x2="59" y2="95"/>
-  <line class="mi-line" x1="70" y1="54" x2="70" y2="66"/>
-  <circle class="tf-o" cx="70" cy="50" r="5.5"/><circle class="tf-c" cx="70" cy="69" r="5.5"/>
-  <text class="mi-label tf-strong" x="76" y="90">E<tspan class="tf-sub" dy="3">ads</tspan></text>
-  <line class="tf-divider" x1="116" y1="20" x2="116" y2="128"/>
-  <path class="mi-axis" d="M128 18 V128"/>
-  <line class="mi-axis mi-dash" x1="146" y1="40" x2="184" y2="40"/>
-  <path class="mi-line" d="M134 92 H148 C164 92 170 40 184 40 C196 40 200 108 212 108 H232"/>
-  <circle class="mi-accent" cx="184" cy="40" r="3"/>
-  <line class="mi-accent-line" x1="146" y1="89" x2="146" y2="44" marker-start="url(#tf-head-ds)" marker-end="url(#tf-head-ds)"/>
-  <text class="mi-label tf-strong" x="146" y="34" text-anchor="middle">ΔE‡</text>
-  <text class="mi-label" x="184" y="30" text-anchor="middle">TS</text>
-  <text class="mi-label" x="58" y="146" text-anchor="middle">adsorption</text>
-  <text class="mi-label" x="180" y="146" text-anchor="middle">reaction barrier</text>
-</svg>
+<svg class="theme-svg" viewBox="0 0 240 150" aria-hidden="true" focusable="false"><defs><marker id="tf-head-dc" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L8 4 L0 8 z" class="tf-head"/></marker></defs>
+<circle class="tf-atom" cx="12" cy="96" r="5.5"/><circle class="tf-atom" cx="23" cy="96" r="5.5"/><circle class="tf-atom" cx="34" cy="96" r="5.5"/><circle class="tf-atom" cx="45" cy="96" r="5.5"/><circle class="tf-atom" cx="56" cy="96" r="5.5"/><circle class="tf-atom" cx="67" cy="96" r="5.5"/><circle class="tf-atom tf-atom-back" cx="17.5" cy="106" r="5.5"/><circle class="tf-atom tf-atom-back" cx="28.5" cy="106" r="5.5"/><circle class="tf-atom tf-atom-back" cx="39.5" cy="106" r="5.5"/><circle class="tf-atom tf-atom-back" cx="50.5" cy="106" r="5.5"/><circle class="tf-atom tf-atom-back" cx="61.5" cy="106" r="5.5"/>
+<circle class="tf-site" cx="34" cy="85" r="5.5"/><circle class="tf-site" cx="45" cy="85" r="5.5"/><circle class="tf-site" cx="39.5" cy="75.5" r="5.5"/>
+<line class="mi-line" x1="56" y1="52" x2="56" y2="60"/><circle class="tf-o" cx="56" cy="49" r="4.5"/><circle class="tf-c" cx="56" cy="63" r="4.5"/><line class="mi-accent-line mi-dash" x1="54" y1="68" x2="48" y2="80"/>
+<line class="mi-line" x1="74" y1="78" x2="92" y2="78" marker-end="url(#tf-head-dc)"/>
+<rect class="dv-box" x="96" y="50" width="56" height="56"/>
+<text class="mi-label tf-strong" x="104" y="66">E<tspan class="tf-sub" dy="3">ads</tspan></text>
+<text class="mi-label tf-strong" x="104" y="83">Δq</text>
+<text class="mi-label tf-strong" x="104" y="100">ΔE‡</text>
+<line class="mi-line" x1="156" y1="78" x2="172" y2="78" marker-end="url(#tf-head-dc)"/>
+<path class="mi-axis" d="M178 40 V106 H234"/>
+<rect class="dv-bar" x="186" y="86" width="10" height="20"/><rect class="dv-bar" x="203" y="70" width="10" height="36"/><rect class="dv-bar dv-bar-accent" x="220" y="52" width="10" height="54"/>
+<text class="mi-label" x="191" y="118" text-anchor="middle">A</text><text class="mi-label" x="208" y="118" text-anchor="middle">B</text><text class="mi-label" x="225" y="118" text-anchor="middle">C</text>
+<text class="mi-label" x="40" y="138" text-anchor="middle">model</text><text class="mi-label" x="124" y="138" text-anchor="middle">descriptors</text><text class="mi-label" x="206" y="138" text-anchor="middle">trend</text></svg>
 {% endcase %}
