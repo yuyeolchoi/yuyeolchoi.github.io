@@ -55,6 +55,10 @@
     caption: "A cached 3K-token system prompt returns in 0.13 s, and retrieval runs fully offline."
     throughput:
       title: "Local inference throughput (tok/s)"
+      legend:
+        - { key: "range", text: "Measured range, lowest to highest tok/s (the number at the right)" }
+        - { key: "base", text: "Up to the lowest measured rate" }
+      note: "Under each model: context length and time to first token (TTFT)."
       axis_max: 300
       rows:
         - { label: "Qwen4 35B MoE", context: "256K", min: 263, max: 299, ttft: "0.1–0.2 s" }
@@ -62,6 +66,7 @@
         - { label: "Qwen3.8 176B MoE", context: "128K", min: 120, max: 135, ttft: "0.3–1.0 s" }
     accuracy:
       title: "Domain RAG accuracy (12 catalysis & CP2K tasks)"
+      note: "Score on the same 12 in-house tasks as the documents given to retrieval grow, left to right. The figure after each model is its gain in percentage points (pp) from No RAG to the last stage."
       stages: ["No RAG", "Base RAG", "+MLIP & protocol docs"]
       series:
         - { label: "Qwen3.8 176B MoE", values: [77.1, 85.4, 95.1], gain: "+18.0 pp" }

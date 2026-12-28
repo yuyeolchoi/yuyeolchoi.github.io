@@ -396,7 +396,13 @@ small, .meta, figcaption, th, label { font-size: var(--text-md); font-weight: 50
 /* Benchmark figure: two inline SVG panels drawn at their real width */
 .bench-figure { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-xl) var(--space-2xl); padding-top: var(--space-md); border-top: var(--rule-hair) solid var(--color-ink); }
 @media (min-width: 60rem) { .bench-figure { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-.bench-title { margin: 0 0 var(--space-md); font-family: var(--font-display); font-weight: 600; font-size: var(--text-md); color: var(--color-ink); max-width: none; }
+.bench-title { margin: 0 0 var(--space-xs); font-family: var(--font-display); font-weight: 600; font-size: var(--text-md); color: var(--color-ink); max-width: none; }
+.bench-legend { list-style: none; margin: 0 0 var(--space-2xs); padding: 0; display: grid; gap: var(--space-3xs); font-size: var(--text-sm); color: var(--color-ink-2); }
+.bench-legend li { display: flex; align-items: baseline; gap: var(--space-xs); }
+.bench-key { flex: none; width: 1.5rem; height: 0.625rem; }
+.bench-key-range { background: var(--color-accent); }
+.bench-key-base { background: var(--color-paper-3); }
+.bench-note { margin: 0 0 var(--space-md); font-size: var(--text-sm); color: var(--color-muted); max-width: none; }
 .bench-svg { display: block; width: 100%; overflow: visible; }
 .bench-fallback { margin: 0; padding-left: 1.1em; color: var(--color-ink-2); }
 .bf-grid { stroke: var(--color-rule); stroke-width: 1; }
