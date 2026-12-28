@@ -694,6 +694,28 @@ small, .meta, figcaption, th, label { font-size: var(--text-md); font-weight: 50
 }
 
 /* Print: the CV on white stock, two pages */
+/* Readability (screen only; print keeps its own values) */
+@media screen {
+  /* muted text a little darker: 6.2:1 -> 7.3:1 on paper */
+  :root { --color-muted: oklch(35% 0.030 158); }
+  /* small-text floor 15px, a touch more leading */
+  .method-step .method-themes, .theme-figure figcaption, .project-figure figcaption,
+  .bench-note, .bench-foot, .bench-legend li, .cl-shared,
+  .cl-box span, .cl-group span, .related-publications li > span:last-child,
+  .project-diagram-aside, .flow-note { font-size: 0.9375rem; line-height: 1.5; }
+  .project-kicker span { font-size: 0.875rem; }
+  .method-num { font-size: 0.9375rem; }
+  .diptych-figure figcaption, .metrics-source, .diptych-placeholder span { font-size: 0.8125rem; }
+  /* supporting text in the site's sans */
+  .theme-figure figcaption, .project-figure figcaption, .method-step .method-themes,
+  .bench-note, .bench-foot, .related-publications li > span:last-child,
+  .project-diagram-aside, .flow-note, .cl-shared { font-family: var(--font-display); font-weight: 500; letter-spacing: 0; }
+  /* links: underline set a little lower; theme links in ink with an accent underline */
+  a { text-underline-offset: 0.22em; }
+  .method-themes a { color: var(--color-ink); text-decoration-color: var(--color-accent); }
+  .method-themes a:hover { color: var(--color-accent-2); }
+}
+
 @media print {
   :root { --color-paper: oklch(100% 0 0); --color-paper-2: oklch(100% 0 0); --color-sheet: oklch(100% 0 0); --color-ink: oklch(0% 0 0); --color-ink-2: oklch(0% 0 0); --color-muted: oklch(30% 0 0); --color-rule: oklch(80% 0 0); --color-rule-2: oklch(0% 0 0); --color-accent: oklch(0% 0 0); }
   @page { margin: 1.3cm; }
