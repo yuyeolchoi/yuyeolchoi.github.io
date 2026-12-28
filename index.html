@@ -28,7 +28,7 @@ description: "Academic profile, research interests, and selected publications."
         <div><dt>Affiliation</dt><dd>{{ site.author.affiliation }}</dd></div>
         {% if site.author.location != "" %}<div><dt>Location</dt><dd>{{ site.author.location }}</dd></div>{% endif %}
         {% assign availability = site.data.home.availability | default: "" | strip %}
-        {% if availability != "" %}<div class="facts-availability"><dt>Availability</dt><dd>{{ availability }}</dd></div>{% endif %}
+        {% if availability != "" %}<div class="facts-availability"><dt>Availability</dt><dd>{{ availability | escape }}</dd></div>{% endif %}
         <div><dt>Profiles</dt><dd>{% include social-links.html %}</dd></div>
         </dl>
       </div>
@@ -45,12 +45,12 @@ description: "Academic profile, research interests, and selected publications."
         {% assign found = site.static_files | where: "path", fig.image | first %}
         <figure class="diptych-figure diptych-figure--{{ fig.kind }}">
           {% if found %}
-            <img class="diptych-img{% if fig.kind == 'lab' and fig.lab_filter %} diptych-img--lab{% endif %}" src="{{ fig.image | relative_url }}" alt="{{ fig.alt }}" width="1600" height="900" loading="eager" decoding="async">
+            <img class="diptych-img{% if fig.kind == 'lab' and fig.lab_filter %} diptych-img--lab{% endif %}" src="{{ fig.image | relative_url }}" alt="{{ fig.alt | escape }}" width="1600" height="900" loading="eager" decoding="async">
           {% else %}
             <!-- Placeholder: add the image at {{ fig.image }} and rebuild; this frame keeps the 16:9 size and outline so the layout does not move. -->
-            <div class="diptych-img diptych-placeholder" role="img" aria-label="Image to come: {{ fig.alt }}"><span>Image to come · {{ fig.image | split: "/" | last }}</span></div>
+            <div class="diptych-img diptych-placeholder" role="img" aria-label="Image to come: {{ fig.alt | escape }}"><span>Image to come · {{ fig.image | split: "/" | last }}</span></div>
           {% endif %}
-          <figcaption>{{ fig.caption }}</figcaption>
+          <figcaption>{{ fig.caption | escape }}</figcaption>
         </figure>
       {% endfor %}
     </div>
@@ -63,11 +63,11 @@ description: "Academic profile, research interests, and selected publications."
   <div class="container">
     <dl class="metrics-grid">
       {% for m in home.metrics %}
-        <div class="metric"><dt>{{ m.label }}</dt><dd>{{ m.value }}</dd></div>
+        <div class="metric"><dt>{{ m.label | escape }}</dt><dd>{{ m.value | escape }}</dd></div>
       {% endfor %}
     </dl>
     {% assign source = home.metrics_source | default: "" | strip %}
-    {% if source != "" %}<p class="metrics-source">{{ source }}</p>{% endif %}
+    {% if source != "" %}<p class="metrics-source">{{ source | escape }}</p>{% endif %}
   </div>
 </section>
 {% endif %}

@@ -149,7 +149,8 @@ small, .meta, figcaption, th, label { font-size: var(--text-md); font-weight: 50
 /* Sections and their rhythm */
 /* Home: availability row, experimental x DFT diptych and metrics strip.
    --color-rule stands in for a 1px rule tone; the theme has no --color-rule-1. */
-.facts-availability dd::before { content: ""; display: inline-block; width: 6px; height: 6px; margin-right: var(--space-xs); border-radius: 50%; background: var(--color-accent); vertical-align: 0.15em; }
+.facts-availability dd { position: relative; padding-left: calc(6px + var(--space-xs)); }
+.facts-availability dd::before { content: ""; position: absolute; left: 0; top: 0.62em; width: 6px; height: 6px; border-radius: 50%; background: var(--color-accent); }
 .hero-diptych { padding-block: var(--space-2xl) 0; }
 .diptych-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.25rem; }
 .diptych-figure { margin: 0; }
@@ -162,6 +163,7 @@ small, .meta, figcaption, th, label { font-size: var(--text-md); font-weight: 50
 .metrics-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); margin: 0; border-top: var(--rule-bar) solid var(--color-rule-2); border-bottom: var(--rule-bar) solid var(--color-rule-2); }
 .metric { display: flex; flex-direction: column-reverse; justify-content: flex-end; gap: var(--space-2xs); padding: var(--space-lg) var(--space-lg); }
 .metric + .metric { border-left: 1px solid var(--color-rule); }
+.metric:first-child { padding-left: 0; }
 .metric dd { margin: 0; font-family: var(--font-display); font-weight: 600; font-size: var(--text-2xl); line-height: 1.1; color: var(--color-ink); font-variant-numeric: tabular-nums; }
 .metric dt { color: var(--color-muted); font-size: var(--text-md); line-height: 1.4; }
 .metrics-source { margin: var(--space-xs) 0 0; max-width: none; text-align: right; font-family: var(--font-outlier); font-size: 0.72rem; letter-spacing: 0.06em; color: var(--color-muted); }
@@ -173,6 +175,7 @@ small, .meta, figcaption, th, label { font-size: var(--text-md); font-weight: 50
   .metric + .metric { border-left: 0; }
   .metric:nth-child(even) { border-left: 1px solid var(--color-rule); }
   .metric:nth-child(n + 3) { border-top: 1px solid var(--color-rule); }
+  .metric:nth-child(odd) { padding-left: 0; }
 }
 
 .section { padding-block: var(--section-gap-s); }
