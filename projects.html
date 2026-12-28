@@ -8,7 +8,7 @@ description: "Research infrastructure and tools built by Yuyeol Choi."
   <div class="container grid">
     <div class="span-8">
       <h1>Projects</h1>
-      <p class="lead">Infrastructure and tools I built for my own research and keep in use: a two-node cluster assembled by hand, with the calculations and local AI tools it runs, and the software that moves data out of the instruments.</p>
+      <p class="lead">Infrastructure and tools I built for my own research and keep in use: a two-node workstation cluster assembled by hand, with the calculations and local AI tools it runs, and the software that moves data out of the instruments.</p>
     </div>
   </div>
 </section>
@@ -77,6 +77,46 @@ description: "Research infrastructure and tools built by Yuyeol Choi."
               {% endfor %}
             </div>
           {% endif %}
+          {% if project.toolchain.size > 0 %}
+            <section class="project-figure project-diagram-wide project-section" aria-labelledby="{{ project.id }}-toolchain">
+              <div class="project-diagram-head">
+                <h3 class="project-diagram-title" id="{{ project.id }}-toolchain">{{ project.toolchain_title }}</h3>
+                {% if project.toolchain_aside %}<p class="project-diagram-aside">{{ project.toolchain_aside }}</p>{% endif %}
+              </div>
+              <dl class="toolchain">
+                {% for tool in project.toolchain %}
+                  <div><dt>{{ tool.name }}</dt><dd>{{ tool.text }}</dd></div>
+                {% endfor %}
+              </dl>
+            </section>
+          {% endif %}
+          {% if project.figure %}
+            <figure class="project-figure project-diagram-wide project-section">
+              <div class="project-diagram-head">
+                <h3 class="project-diagram-title">{{ project.figure.title }}</h3>
+                {% if project.figure.aside %}<p class="project-diagram-aside">{{ project.figure.aside }}</p>{% endif %}
+              </div>
+              {% include diagrams/bench-figure.html figure=project.figure %}
+              {% if project.figure.caption %}<figcaption>{{ project.figure.caption }}</figcaption>{% endif %}
+            </figure>
+          {% endif %}
+          {% for table in project.tables %}
+            <figure class="project-figure project-diagram-wide project-section">
+              <div class="project-diagram-head">
+                <h3 class="project-diagram-title">{{ table.title }}</h3>
+                {% if table.aside %}<p class="project-diagram-aside">{{ table.aside }}</p>{% endif %}
+              </div>
+              <table class="metrics">
+                <thead><tr>{% for col in table.columns %}<th scope="col"{% if col.num %} class="num"{% endif %}>{{ col.label }}</th>{% endfor %}</tr></thead>
+                <tbody>
+                  {% for row in table.rows %}
+                    <tr>{% for cell in row %}{% assign col = table.columns[forloop.index0] %}<td data-label="{{ col.label }}"{% if col.num %} class="num"{% elsif forloop.first %} class="name"{% endif %}>{{ cell }}</td>{% endfor %}</tr>
+                  {% endfor %}
+                </tbody>
+              </table>
+              {% if table.caption %}<figcaption>{{ table.caption }}</figcaption>{% endif %}
+            </figure>
+          {% endfor %}
           {% assign track_diagram = project.track_diagram | default: "" %}
           {% if track_diagram != "" %}
             <figure class="project-figure project-diagram project-diagram-wide">
@@ -93,3 +133,6 @@ description: "Research infrastructure and tools built by Yuyeol Choi."
     </div>
   </div>
 </section>
+
+{% assign has_figure = site.data.projects | where_exp: "p", "p.figure" %}
+{% if has_figure.size > 0 %}<script src="{{ '/assets/js/bench-figure.js' | relative_url }}" defer></script>{% endif %}

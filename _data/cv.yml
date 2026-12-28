@@ -76,6 +76,9 @@ skills:
       - "Quantum ESPRESSO"
       - "SIESTA"
       - "xTB"
+      - "CP2K"
+      - "LAMMPS"
+      - "machine-learning interatomic potentials (MACE, UMA)"
       - "Catalyst descriptor analysis"
   - category: "Mechanistic interpretation"
     items:
@@ -85,7 +88,7 @@ skills:
       - "Structure-performance relationships"
   - category: "Research computing infrastructure"
     items:
-      - "Linux server assembly and administration"
+      - "Two-node Linux workstation cluster administration"
       - "Slurm job scheduling"
       - "environment-module software deployment"
       - "secure remote access (Tailscale VPN)"

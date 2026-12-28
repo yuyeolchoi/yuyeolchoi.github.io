@@ -19,47 +19,58 @@
 #               optional second full-width diagram below the tracks
 
 - id: "compute-server"
-  title: "Research compute cluster: build and operation"
+  title: "Personal two-node workstation cluster"
   type: "Infrastructure"
   stack:
     - "Linux"
     - "Slurm"
     - "Environment modules"
     - "Tailscale"
-    - "rsync"
   status: "In daily use"
   source: ""
-  summary: "A two-node Linux cluster that I assembled myself from second-hand computers and workstation parts. It runs my DFT, MD and MLIP calculations and the local AI tools I use for literature, analysis and writing."
+  summary: "A two-node Linux workstation cluster that I assembled myself from second-hand parts. Node 1 is the AI and control head, Node 2 a GPU and CPU compute worker, and Slurm schedules work across both."
   body:
-    - "The two nodes sit in separate places and are joined over Tailscale, with Slurm scheduling across both. Each node runs jobs from its own local NVMe scratch, and rsync-based scripts send inputs and collect results, so nothing depends on a shared file system over the WAN. A dedicated NAS takes incremental backups and is never mounted live."
-    - "The cluster is not a one-off build: I keep it running and adjust it as the work demands, which is where most of what I know about running research computing on a small budget has come from. A telemetry dashboard, written with an AI coding assistant, shows both nodes' hardware in one top-down strip, a topology map that filters by workflow, an environment-module catalog it scans on its own, and a check that no service sends data off the cluster."
-  # TODO(owner): add a sentence on a concrete modification made during operation
-  # (a GPU swap, a queue setting, a storage change) once confirmed.
+    - "It runs my DFT, MD and MLIP calculations and an offline local LLM with retrieval over my own papers and notes. A live monitoring dashboard, written with an AI coding assistant, follows every job and service on both nodes."
   image: "/assets/images/projects/compute-server.jpg"
   image_alt: "A machine under repair with its parts out: a two-fan liquid-cooler radiator in front, the graphics card and power supply behind it, resting on a second workstation server."
   caption: "2026, mid-repair after a hardware failure: the radiator, graphics card and power supply out on the bench. The workstation server underneath kept running."
   diagram: "diagrams/compute-server.html"
-  diagram_caption: "How work travels: from a laptop over Tailscale to the head node, where Slurm sends each calculation to the node that suits it. Inputs and results move between the nodes' local scratch by rsync, and both nodes back up incrementally to the NAS."
-  # Two uses of the same hardware, shown side by side under the architecture diagram.
+  diagram_caption: "Work reaches Node 1 over Tailscale, and Slurm sends each calculation to the node that suits it."
   tracks:
     - id: "calculations"
-      title: "Calculations"
-      stack: ["ORCA", "Quantum ESPRESSO", "SIESTA", "CP2K (CUDA)", "LAMMPS (Kokkos, ReaxFF, MACE ML-IAP)", "xTB", "MACE", "UMA (FAIRChem)", "Sella"]
+      title: "Computational catalysis"
+      stack: ["CP2K", "ORCA", "Quantum ESPRESSO", "LAMMPS", "MLIPs"]
       body:
-        - "Slurm runs DFT, MD and MLIP jobs, and an environment-module stack loads each code per job. Machine-learned interatomic potentials (MACE, UMA) screen structures and drive transition-state searches with Sella before DFT checks the energies."
-        - "Jobs go where their hardware fits. FP64-heavy GPU work (CP2K, LAMMPS with Kokkos and ReaxFF, MLIP and Sella runs) goes to Node 2, which keeps Node 1's GPU free for LLM inference, and both nodes share one CPU queue of 32 cores."
-        - "A Slurm Prolog script keeps the AI tooling out of the way: when a GPU job starts on Node 2, the helper services there release their GPU memory, waiting for any image render in progress to finish first, so calculations never compete with them."
+        - "Surface and adsorption calculations run on both nodes. I use the local LLM to draft input files and to check them for errors, and I verify the details of every setting and result myself."
     - id: "local-llm"
-      title: "Local LLM services"
-      stack: ["Open WebUI", "Docling", "Ollama", "Qdrant", "ComfyUI"]
+      title: "Local LLM & offline retrieval"
+      stack: ["Open WebUI", "Qdrant", "Ollama", "Docling"]
       body:
-        - "A retrieval-augmented LLM on Node 1 searches three separate Qdrant collections: published papers, my research and experiment journals, and code and session handoffs. Documents are parsed with Docling and embedded with bge-m3; a question in Open WebUI runs a hybrid search that matches both meaning and chemical formulas, a reranker on Node 2 orders the results, and the local LLM answers from the retrieved passages, citing them."
-        - "Its terminal holds a catalysis analysis environment (SpectroChemPy for DRIFTS, pyGAPS for BET physisorption, pybaselines, lmfit, Cantera, ASE and pymatgen) that draws publication-resolution plots inline. Every service runs on local hardware, so unpublished data and drafts stay on the cluster."
-        - "A sandboxed Slurm bridge with a whitelist of allowed actions lets the assistant draft DFT and MD inputs and submit or fetch Node 2 jobs, always after a dry run that I review, and without shell access to either host. ComfyUI on Node 2 is connected to Open WebUI without interrupting the LLM, and I use it to prototype graphical abstracts and 3D catalyst illustrations alongside the experimental and computational figures."
-  track_diagram: "diagrams/rag-assistant.html"
-  track_diagram_title: "Retrieval pipeline"
-  track_diagram_aside: "Open WebUI&nbsp;· Docling&nbsp;· Ollama&nbsp;· Qdrant"
-  track_diagram_caption: "Documents are indexed once into three collections; each question is answered from the passages retrieved for it."
+        - "An NVFP4 inference server on Node 1 answers from an offline Qdrant index of my paper library, computational-chemistry manuals and MLIP papers, and research notes. Retrieval uses bge-m3 embeddings and a reranker."
+  # Measured results, drawn as a two-panel inline SVG figure by assets/js/bench-figure.js.
+  # Model labels are public names without variant suffixes.
+  figure:
+    title: "Local LLM performance"
+    aside: "Measured on Node 1 · December 2026"
+    caption: "A cached 3K-token system prompt returns in 0.13 s, and retrieval runs fully offline."
+    throughput:
+      title: "Local inference throughput (tok/s)"
+      legend:
+        - { key: "range", text: "Measured range, lowest to highest tok/s (the number at the right)" }
+        - { key: "base", text: "Up to the lowest measured rate" }
+      note: "Under each model: context length and time to first token (TTFT)."
+      axis_max: 300
+      rows:
+        - { label: "Qwen4 35B MoE", context: "256K", min: 263, max: 299, ttft: "0.1–0.2 s" }
+        - { label: "Qwen4 35B PLE", context: "256K", min: 241, max: 270, ttft: "0.2 s" }
+        - { label: "Qwen3.8-flash-next 176B MoE", context: "128K", min: 120, max: 135, ttft: "0.3–1.0 s" }
+    accuracy:
+      title: "Domain RAG accuracy (12 catalysis & CP2K tasks)"
+      note: "Score on the same 12 in-house tasks as the documents given to retrieval grow, left to right. The figure after each model is its gain in percentage points (pp) from No RAG to the last stage."
+      stages: ["No RAG", "Base RAG", "+MLIP & protocol docs"]
+      series:
+        - { label: "Qwen3.8-flash-next 176B MoE", values: [77.1, 85.4, 95.1], gain: "+18.0 pp" }
+        - { label: "Qwen4 35B PLE", values: [79.9, 88.2, 93.1], gain: "+13.2 pp" }
 
 - id: "spa2csv"
   title: "SPA to CSV converter"
