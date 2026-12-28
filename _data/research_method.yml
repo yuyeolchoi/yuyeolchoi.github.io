@@ -4,15 +4,19 @@ title: "From experiment to theory"
 aside: "The themes below each use one or more of these steps."
 steps:
   - title: "Make"
+    icon: "make"
     text: "Synthesise zeolite, metal oxide and supported metal catalysts."
     themes: ["catalyst-families"]
   - title: "Measure"
+    icon: "measure"
     text: "Characterise the catalysts and test activity, selectivity and stability in reaction."
     themes: ["c1-activation", "dehydrogenation"]
   - title: "Explain"
+    icon: "explain"
     text: "Interpret adsorption and activation trends with DFT descriptors and reaction mechanisms."
     themes: ["descriptors", "c1-activation"]
   - title: "Refine"
+    icon: "refine"
     text: "Carry what the descriptors show into the next catalyst design."
     themes: ["catalyst-families", "descriptors"]
 loop: "Refine feeds the next round of Make."
